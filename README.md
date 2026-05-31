@@ -8,19 +8,21 @@ The mental model behind Research Proof is simple: treat every promising idea as 
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
-## Release 1.2.0
+## Release 1.3.0
 
-This release hardens Research Proof around evidence contracts: report status must be derived from raw evidence, artifact references must resolve structurally, and OPEN/REFINE sections cannot smuggle CLOSED/IMPLEMENTED claims elsewhere.
+This release keeps the skill compact while making the proof path easier to follow.
 
 Highlights:
 
-- Expanded the eval suite to 33 cases with structural artifact checks and contradiction scanning.
-- Added summary-only capability-gate evidence under `evaluation/capability-gates/`.
-- Kept the runtime skill under 100 lines while moving detail into progressive references.
-- Bumped the Claude Code plugin manifest to `1.2.0`; the marketplace entry intentionally omits its own version so `plugin.json` is the single version source.
-- Verified all local release checks while keeping the caveat clear: this is repo evidence, not proof of universal transfer.
+- Makes the selected proof method and next method-specific moves explicit.
+- Keeps compact and schema-style answers from dropping raw evidence or rejected shortcuts.
+- Adds practical eval-harness guidance for reusable helpers instead of one-off scripts.
+- Keeps status language tied to the evidence in the answer.
+- Updates the Claude Code plugin to `1.3.0`.
 
-See [`CHANGELOG.md`](CHANGELOG.md) for detailed release notes and verification commands.
+The references are intentionally plain: proof ladders, causal attribution, live-source review, clinical evidence review, design research, cross-domain transfer, and eval harness structure.
+
+See [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 
 ## Install
 
@@ -79,9 +81,10 @@ claude plugin marketplace add .\
 claude --plugin-dir .\plugins\research-proof-plugin
 ```
 
-Validate the marketplace and plugin manifests:
+Optional local checks:
 
 ```powershell
+node .\tools\validate-research-skill.mjs
 claude plugin validate .
 claude plugin validate .\plugins\research-proof-plugin
 ```
@@ -124,7 +127,6 @@ Baseline / Candidate Family
 Current Evidence
 Enemy Terms
 Rejection Gates
-Evidence Certainty
 Proof Ladder / Transfer Path
 Verdict
 Proof Ledger Decision
@@ -164,60 +166,10 @@ See [`examples/fuzzy-claim-proof-ledger.md`](examples/fuzzy-claim-proof-ledger.m
 
 ## Distribution
 
-This repository ships the same skill through Claude Code plugins and the open `skills` CLI. The source of truth is `skills/research-proof`; the plugin skill directory is a distribution copy and validation fails if it drifts.
+This repository ships the same skill through Claude Code plugins and the open `skills` CLI. The source of truth is `skills/research-proof`; the plugin skill directory is a distribution copy kept in sync by the repo checks.
 
 - Source: [github.com/tonyblu331/research-proof](https://github.com/tonyblu331/research-proof)
 - Releases: [github.com/tonyblu331/research-proof/releases](https://github.com/tonyblu331/research-proof/releases)
-
-## Validate
-
-Run the structural validator:
-
-```powershell
-node .\tools\validate-research-skill.mjs
-```
-
-Validate eval JSON:
-
-```powershell
-node -e "JSON.parse(require('fs').readFileSync('skills/research-proof/evals/evals.json', 'utf8'))"
-```
-
-Export evals to the standard `skill-creator` shape when running comparative behavioral reviews:
-
-```powershell
-node .\tools\export-skill-creator-evals.mjs --out research-proof-workspace\evals.skill-creator.json
-```
-
-Create a compact external-agent eval pack, including typo or mixed-language prompt variants:
-
-```powershell
-node .\tools\create-research-eval-pack.mjs --ids all --prompt-variant typo --out research-proof-workspace\full-suite-typo-pack.json
-```
-
-Run the local deterministic backtest harness:
-
-```powershell
-node .\tools\run-research-backtest.mjs --clean
-```
-
-Grade external agent answers and compare variants:
-
-```powershell
-node .\tools\run-research-backtest.mjs --workspace research-proof-workspace --iteration external-agent-sample --clean --answers research-proof-workspace\answers\baseline-clean.json --variant clean_baseline --expected-ids 0,1,2 --json
-node .\tools\run-research-backtest.mjs --workspace research-proof-workspace --iteration external-agent-sample --answers research-proof-workspace\answers\with-skill.json --variant with_skill_compact_rules --expected-ids 0,1,2 --json
-node .\tools\compare-external-backtests.mjs --iteration external-agent-sample --baseline clean_baseline --out research-proof-workspace\external-agent-comparison.md
-```
-
-Rate the release checks:
-
-```powershell
-node .\tools\rate-research-skill.mjs --out research-proof-workspace\capability-gate-report.md
-```
-
-CI runs these checks on every push and pull request.
-
-The eval harness is intentionally compact: `skills/research-proof/evals/evals.json` is the case source of truth, `references/backtest-cases.md` defines grading rules and failure labels, `references/skill-improvement.md` defines delegation and release checks, `evaluation/capability-gates/` stores summary-only release evidence, `tools/create-research-eval-pack.mjs` packages external-agent runs without duplicating cases, and `tools/export-skill-creator-evals.mjs` adapts the suite for external benchmark tooling.
 
 ## Repository Layout
 
@@ -230,14 +182,9 @@ skills/research-proof/
   evals/evals.json
   references/
 tools/
-  compare-external-backtests.mjs
-  create-research-eval-pack.mjs
-  export-skill-creator-evals.mjs
-  rate-research-skill.mjs
-  run-research-backtest.mjs
+  lib/
   validate-research-skill.mjs
 .github/
-evaluation/capability-gates/
 ```
 
 ## License

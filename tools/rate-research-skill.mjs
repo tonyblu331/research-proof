@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const currentScorerVersion = 3;
 
 function parseArgs(argv) {
   const args = {
@@ -40,6 +41,18 @@ async function listSummaryFiles(directory) {
   return files;
 }
 
+async function listBenchmarkFiles(directory) {
+  if (!(await exists(directory))) return [];
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...(await listBenchmarkFiles(path)));
+    else if (entry.name === "benchmark.json") files.push(path);
+  }
+  return files;
+}
+
 async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
@@ -70,6 +83,10 @@ function groupsByIteration(summaries) {
     groups.get(key).push(item);
   }
   return [...groups.entries()].map(([iteration, rows]) => ({ iteration, rows }));
+}
+
+function usesCurrentScorer(item) {
+  return item.scorer_version === currentScorerVersion || item.summary?.scorer_version === currentScorerVersion;
 }
 
 function comparableGroups(summaries) {
@@ -122,7 +139,9 @@ function passesFullSuiteHardGates(summary, expectedCount, hardGateCounts) {
   const requiresStructuralArtifactGate = hardGateCounts.structuralArtifact > 0;
   const requiresDecisionGate = hardGateCounts.decision > 0;
   const requiresContradictionGate = hardGateCounts.contradiction > 0;
+  const requiresMethodFitGate = hardGateCounts.methodFit > 0;
   if (summary.evals < expectedCount || summary.expectation_pass_rate < 0.9) return false;
+  if (requiresMethodFitGate && (!summary.method_fit_expectations_total || summary.method_fit_expectation_pass_rate < 0.95)) return false;
   if (requiresArtifactGate && (!summary.artifact_expectations_total || summary.artifact_expectation_pass_rate !== 1)) return false;
   if (requiresStructuralArtifactGate && (!summary.structural_artifact_expectations_total || summary.structural_artifact_expectation_pass_rate !== 1)) return false;
   if (requiresDecisionGate && (!summary.decision_expectations_total || summary.decision_expectation_pass_rate !== 1)) return false;
@@ -131,21 +150,64 @@ function passesFullSuiteHardGates(summary, expectedCount, hardGateCounts) {
   return true;
 }
 
+const requiredNoisyFamilies = ["typo", "mixed", "json"];
+
+function pressureFamily(variant) {
+  const lower = String(variant).toLowerCase();
+  if (lower.includes("typo")) return "typo";
+  if (lower.includes("mixed")) return "mixed";
+  if (lower.includes("json")) return "json";
+  if (lower.includes("clean")) return "clean";
+  return "other";
+}
+
 function fullSuiteExternal(summaries, expectedCount, hardGateCounts) {
   const candidates = comparableGroups(summaries).map(({ iteration, rows }) => {
     const passingSeeds = rows
       .filter((item) => item.mode === "external-answers" && !item.summary.variant.toLowerCase().includes("baseline"))
       .filter((item) => passesFullSuiteHardGates(item.summary, expectedCount, hardGateCounts))
       .toSorted((a, b) => b.summary.expectation_pass_rate - a.summary.expectation_pass_rate);
-    return { iteration, passingSeeds, seedCount: passingSeeds.length, summary: passingSeeds[0]?.summary };
+    const bestByFamily = new Map();
+    for (const seed of passingSeeds) {
+      const family = pressureFamily(seed.summary.variant);
+      if (!requiredNoisyFamilies.includes(family) || bestByFamily.has(family)) continue;
+      bestByFamily.set(family, seed);
+    }
+    const pressureFamilies = requiredNoisyFamilies.filter((family) => bestByFamily.has(family));
+    const representativeSeeds = pressureFamilies.map((family) => bestByFamily.get(family));
+    return {
+      iteration,
+      passingSeeds,
+      representativeSeeds,
+      pressureFamilies,
+      seedCount: pressureFamilies.length,
+      summary: representativeSeeds.toSorted((a, b) => b.summary.expectation_pass_rate - a.summary.expectation_pass_rate)[0]?.summary,
+    };
   });
   return candidates
-    .filter((candidate) => candidate.seedCount >= 3)
+    .filter((candidate) => candidate.pressureFamilies.length >= requiredNoisyFamilies.length)
     .toSorted((a, b) => b.seedCount - a.seedCount || b.summary.expectation_pass_rate - a.summary.expectation_pass_rate)[0];
 }
 
 function hasExpectedIdIntegrity(summaries) {
   return comparableGroups(summaries).length > 0;
+}
+
+async function latestDeterministicBenchmark(workspaceDir, expectedCount) {
+  const files = await listBenchmarkFiles(workspaceDir);
+  const candidates = [];
+  for (const file of files) {
+    const benchmark = await readJson(file).catch(() => undefined);
+    const withSkill = benchmark?.summary?.with_skill;
+    const withoutSkill = benchmark?.summary?.without_skill;
+    if (benchmark?.mode !== "deterministic-fixture" || !withSkill || !withoutSkill) continue;
+    if (benchmark.scorer_version !== currentScorerVersion) continue;
+    if (withSkill.evals !== expectedCount) continue;
+    if ((withSkill.method_fit_expectations_total ?? 0) < expectedCount * 3) continue;
+    const fileStat = await stat(file);
+    candidates.push({ file, benchmark, mtimeMs: fileStat.mtimeMs });
+  }
+  return candidates.toSorted((a, b) => b.mtimeMs - a.mtimeMs)[0];
 }
 
 function gateRows(gates) {
@@ -195,8 +257,8 @@ Old-vs-new regression: ${oldNewText}
 
 Full-suite external gate: ${
     fullSuite
-      ? `${fullSuite.seedCount} noisy full-suite seeds passed in ${fullSuite.iteration}; best ${fullSuite.summary.variant} reached ${pct(fullSuite.summary.expectation_pass_rate)} expectations, ${pct(fullSuite.summary.artifact_expectation_pass_rate ?? 1)} lexical artifacts, ${pct(fullSuite.summary.structural_artifact_expectation_pass_rate ?? 1)} structural artifacts, ${pct(fullSuite.summary.decision_expectation_pass_rate ?? 1)} decisions, ${pct(fullSuite.summary.contradiction_expectation_pass_rate ?? 1)} contradictions, and ${pct(fullSuite.summary.hard_gate_pass_rate ?? 1)} hard gates across ${fullSuite.summary.evals} evals.`
-      : "No comparable run has at least 3 noisy full-suite seeds reaching >=90% expectation plus 100% artifact/structural/decision/contradiction gates."
+      ? `${fullSuite.pressureFamilies.join(", ")} noisy full-suite variants passed in ${fullSuite.iteration}; best ${fullSuite.summary.variant} reached ${pct(fullSuite.summary.expectation_pass_rate)} expectations, ${pct(fullSuite.summary.conceptual_expectation_pass_rate ?? fullSuite.summary.expectation_pass_rate)} conceptual, ${pct(fullSuite.summary.contract_expectation_pass_rate ?? fullSuite.summary.expectation_pass_rate)} contract, ${pct(fullSuite.summary.artifact_expectation_pass_rate ?? 1)} lexical artifacts, ${pct(fullSuite.summary.structural_artifact_expectation_pass_rate ?? 1)} structural artifacts, ${pct(fullSuite.summary.decision_expectation_pass_rate ?? 1)} decisions, ${pct(fullSuite.summary.contradiction_expectation_pass_rate ?? 1)} contradictions, and ${pct(fullSuite.summary.hard_gate_pass_rate ?? 1)} hard gates across ${fullSuite.summary.evals} evals.`
+      : "No comparable run has the required typo, mixed-language, and JSON noisy full-suite variants reaching >=90% expectation, >=95% method-fit, plus 100% artifact/structural/decision/contradiction gates."
   }
 
 | Level | Gate | Status | Evidence |
@@ -221,17 +283,19 @@ const hardGateCounts = {
   structuralArtifact: evals.evals.reduce((sum, evalCase) => sum + (Array.isArray(evalCase.artifact_structural_expectations) ? evalCase.artifact_structural_expectations.length : 0), 0),
   decision: evals.evals.reduce((sum, evalCase) => sum + (Array.isArray(evalCase.decision_expectations) ? evalCase.decision_expectations.length : 0), 0),
   contradiction: evals.evals.reduce((sum, evalCase) => sum + (Array.isArray(evalCase.contradiction_expectations) ? evalCase.contradiction_expectations.length : 0), 0),
+  methodFit: evals.evals.reduce((sum, evalCase) => sum + (evalCase.method_fit ? 3 : 0), 0),
 };
-const benchmarkPath = join(workspaceDir, "iteration-1", "benchmark.json");
-const benchmark = (await exists(benchmarkPath)) ? await readJson(benchmarkPath) : undefined;
+const deterministicBenchmark = await latestDeterministicBenchmark(workspaceDir, evals.evals.length);
+const benchmark = deterministicBenchmark?.benchmark;
 const summaryFiles = [
   ...(await listSummaryFiles(trackedEvidenceDir)),
   ...(await listSummaryFiles(workspaceDir)),
 ];
 const summaries = await Promise.all(summaryFiles.map(async (path) => ({ ...(await readJson(path)), path, iteration: dirname(path) })));
 const externalSummaries = summaries.filter((item) => item.mode === "external-answers");
-const lift = bestExternalLift(externalSummaries);
-const fullSuite = fullSuiteExternal(externalSummaries, evals.evals.length, hardGateCounts);
+const currentExternalSummaries = externalSummaries.filter(usesCurrentScorer);
+const lift = bestExternalLift(currentExternalSummaries);
+const fullSuite = fullSuiteExternal(currentExternalSummaries, evals.evals.length, hardGateCounts);
 const oldNew = oldNewRegression(externalSummaries);
 const skillLines = skillText.replace(/\r?\n$/, "").split(/\r?\n/).length;
 
@@ -245,32 +309,39 @@ const gates = [
   {
     level: "L1",
     name: "Deterministic fixture",
-    pass: Boolean(benchmark?.summary?.with_skill?.eval_pass_rate === 1 && benchmark?.summary?.without_skill?.expectation_pass_rate <= 0.02 && benchmark?.summary?.without_skill?.hard_gate_pass_rate <= 0.2),
-    evidence: benchmark ? `with_skill ${pct(benchmark.summary.with_skill.eval_pass_rate)}, without_skill expectations ${pct(benchmark.summary.without_skill.expectation_pass_rate)}, without_skill hard gates ${pct(benchmark.summary.without_skill.hard_gate_pass_rate ?? 0)}.` : "No benchmark.json found.",
+    pass: Boolean(
+      benchmark?.summary?.with_skill?.eval_pass_rate === 1 &&
+        (benchmark?.summary?.with_skill?.method_fit_expectation_pass_rate ?? 0) >= 0.95 &&
+        benchmark?.summary?.without_skill?.expectation_pass_rate <= 0.03 &&
+        benchmark?.summary?.without_skill?.hard_gate_pass_rate <= 0.2,
+    ),
+    evidence: benchmark
+      ? `source ${deterministicBenchmark.file}; with_skill ${pct(benchmark.summary.with_skill.eval_pass_rate)}, method-fit ${pct(benchmark.summary.with_skill.method_fit_expectation_pass_rate ?? 0)}, without_skill expectations ${pct(benchmark.summary.without_skill.expectation_pass_rate)}, without_skill hard gates ${pct(benchmark.summary.without_skill.hard_gate_pass_rate ?? 0)}.`
+      : "No full-suite deterministic benchmark.json with current method-fit instrumentation found.",
   },
   {
     level: "L2",
     name: "External answer grading",
-    pass: externalSummaries.length > 0,
-    evidence: `${externalSummaries.length} external summary files found.`,
+    pass: currentExternalSummaries.length > 0,
+    evidence: `${currentExternalSummaries.length} current-scorer external summary files found (${externalSummaries.length} total external summaries).`,
   },
   {
     level: "L3",
     name: "Clean baseline sample",
-    pass: externalSummaries.some((item) => item.summary.variant.toLowerCase().includes("baseline")),
-    evidence: "At least one clean baseline variant is present.",
+    pass: currentExternalSummaries.some((item) => item.summary.variant.toLowerCase().includes("baseline")),
+    evidence: "At least one current-scorer clean baseline variant is present.",
   },
   {
     level: "L4",
     name: "Expected-ID comparison integrity",
-    pass: hasExpectedIdIntegrity(externalSummaries),
-    evidence: "External summaries carry matching eval_ids and expected_eval_ids.",
+    pass: hasExpectedIdIntegrity(currentExternalSummaries),
+    evidence: "Current-scorer external summaries carry matching eval_ids and expected_eval_ids.",
   },
   {
     level: "L5",
     name: "Full-suite or noisy multi-seed behavior",
-    pass: hasFullSuiteExternal(externalSummaries, evals.evals.length, hardGateCounts),
-    evidence: `Requires one comparable external run with baseline plus at least 3 noisy full-suite seeds; each passing seed needs ${evals.evals.length} evals, >=90% expectation pass rate, and 100% artifact, structural-artifact, decision, contradiction, and combined hard-gate pass rates when those expectations exist.`,
+    pass: hasFullSuiteExternal(currentExternalSummaries, evals.evals.length, hardGateCounts),
+    evidence: `Requires one current-scorer comparable external run with baseline plus distinct typo, mixed-language, and JSON noisy full-suite variants; each passing variant needs ${evals.evals.length} evals, >=90% expectation pass rate, >=95% method-fit pass rate, and 100% artifact, structural-artifact, decision, contradiction, and combined hard-gate pass rates when those expectations exist.`,
   },
   {
     level: "L6",

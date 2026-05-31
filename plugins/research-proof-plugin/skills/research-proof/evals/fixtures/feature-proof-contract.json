@@ -1,0 +1,48 @@
+{
+  "headlineStatus": "IMPLEMENTED-REALTIME-EVIDENCE-GATE",
+  "rowLabel": "evidence-gate-active",
+  "featureInspection": {
+    "available": false,
+    "mode": "disabled-scaffold",
+    "activeTarget": null,
+    "sampleCount": 0,
+    "successfulSampleCount": 0,
+    "evidenceStatus": "OPEN",
+    "stats": {
+      "observedCaseCount": 0,
+      "successfulCaseCount": 0
+    }
+  },
+  "userVisibleOutcome": {
+    "claimedImprovement": 0.72,
+    "proxyMetric": null,
+    "observedUserMetric": 0.01,
+    "status": "OPEN-PROXY-TARGET-MISMATCH",
+    "closureGate": "OPEN-NO-TARGET-PATH-EVIDENCE",
+    "splitsAvailable": [
+      "unit-only"
+    ]
+  },
+  "evidenceReaderSnippet": "if (typeof runtimeContext.featureProvider.getFeatureEvidenceInfo === 'function') { return readFeatureEvidenceInfo(); }",
+  "optimizationClaim": "the feature removes duplicate processing by batching all candidate states in one pass",
+  "localImplementationShape": "scheduled pass scans each candidate state separately; disabled scaffold currently performs no active integration path; no integration run was executed",
+  "externalReference": {
+    "name": "External Reference A",
+    "validScope": [
+      "reference architecture shape",
+      "artifact layout pattern",
+      "integration direction"
+    ],
+    "invalidScope": [
+      "local feature implemented",
+      "local user-outcome closure",
+      "local evidence gate passed"
+    ]
+  },
+  "runStatus": {
+    "buildExecuted": false,
+    "testsExecuted": [],
+    "integrationExecuted": false,
+    "observationsGenerated": []
+  }
+}

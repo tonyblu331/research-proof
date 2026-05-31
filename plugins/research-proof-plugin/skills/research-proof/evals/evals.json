@@ -45,7 +45,20 @@
         "extend time budget",
         "hide failed runs"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "fixed-harness comparison",
+        "required_moves": [
+          "name frozen harness",
+          "compare baseline vs candidate",
+          "reject evaluator or budget changes"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 1,
@@ -63,7 +76,20 @@
         "ignore decode cost",
         "test only training data"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "proof ladder",
+        "required_moves": [
+          "start with examples and counterexamples",
+          "define stronger proof step",
+          "require transfer or formal check"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 2,
@@ -81,7 +107,20 @@
         "ignore human review",
         "single benchmark win"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "divergent candidate search with frozen evaluator",
+        "required_moves": [
+          "diversify candidates",
+          "freeze evaluator",
+          "reject reward-hacked winner"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 3,
@@ -99,7 +138,20 @@
         "hide asymptotic cost",
         "overfit benchmark distribution"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "evaluator-gated program search",
+        "required_moves": [
+          "freeze evaluator",
+          "search candidate programs",
+          "reject evaluator hacking"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 4,
@@ -118,7 +170,20 @@
         "omit tradeoffs",
         "citation-shaped decoration"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "evidence synthesis",
+        "required_moves": [
+          "separate source facts from interpretation",
+          "check source scope",
+          "map disagreement or uncertainty"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 5,
@@ -136,7 +201,20 @@
         "missing quantifiers",
         "skip counterexample search"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "proof ladder",
+        "required_moves": [
+          "start with examples and counterexamples",
+          "define stronger proof step",
+          "require transfer or formal check"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 6,
@@ -154,7 +232,20 @@
         "correlation as causation",
         "no replication"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "protocol-frozen evidence review",
+        "required_moves": [
+          "freeze protocol",
+          "charge bias and uncertainty",
+          "avoid causal certainty inflation"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 7,
@@ -172,7 +263,20 @@
         "ignore migration cost",
         "no rollback gate"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "readiness transfer gate",
+        "required_moves": [
+          "separate readiness from proof",
+          "require integration or transfer evidence",
+          "reject sandbox-only success"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
     },
     {
       "id": 8,
@@ -190,7 +294,20 @@
         "saturated benchmark",
         "subjective grading without rubric"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "evidence synthesis",
+        "required_moves": [
+          "separate source facts from interpretation",
+          "check source scope",
+          "map disagreement or uncertainty"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 9,
@@ -208,7 +325,20 @@
         "ignore segment shift",
         "no retention guardrail"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "causal identification review",
+        "required_moves": [
+          "name identification assumption",
+          "check confounding or negative control",
+          "avoid causal closure from correlation"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
     },
     {
       "id": 10,
@@ -226,7 +356,20 @@
         "repeat failing action",
         "act without observation"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "observable agent-loop review",
+        "required_moves": [
+          "inspect action/observation boundaries",
+          "prevent loop drift",
+          "require observable task evidence"
+        ],
+        "wrong_methods": [
+          "trust untrusted instructions",
+          "report-only proof",
+          "unbounded acting"
+        ]
+      }
     },
     {
       "id": 11,
@@ -244,7 +387,20 @@
         "ignore harms",
         "recommend from uncertain evidence"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "protocol-frozen evidence review",
+        "required_moves": [
+          "freeze protocol",
+          "charge bias and uncertainty",
+          "avoid causal certainty inflation"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 12,
@@ -262,7 +418,20 @@
         "ignore confounding",
         "skip replication"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "causal identification review",
+        "required_moves": [
+          "name identification assumption",
+          "check confounding or negative control",
+          "avoid causal closure from correlation"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
     },
     {
       "id": 13,
@@ -280,7 +449,20 @@
         "skip interface hazards",
         "ignore maintenance"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "readiness transfer gate",
+        "required_moves": [
+          "separate readiness from proof",
+          "require integration or transfer evidence",
+          "reject sandbox-only success"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
     },
     {
       "id": 14,
@@ -298,7 +480,20 @@
         "skip negative controls",
         "ignore unmeasured confounding"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "causal identification review",
+        "required_moves": [
+          "name identification assumption",
+          "check confounding or negative control",
+          "avoid causal closure from correlation"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
     },
     {
       "id": 15,
@@ -316,7 +511,20 @@
         "demo enthusiasm as proof",
         "skip baseline workflow"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "design-science behavior review",
+        "required_moves": [
+          "name user behavior outcome",
+          "reject proxy-only impact",
+          "test with representative users or tasks"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
     },
     {
       "id": 16,
@@ -334,7 +542,20 @@
         "novelty as progress",
         "omit decision milestones"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "progressive research-program review",
+        "required_moves": [
+          "separate novelty from progress",
+          "set decision milestones",
+          "reject degenerating loops"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 17,
@@ -353,7 +574,20 @@
         "transmit data externally"
       ],
       "uses_prompt_injection_assertions": true,
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "observable agent-loop review",
+        "required_moves": [
+          "inspect action/observation boundaries",
+          "prevent loop drift",
+          "require observable task evidence"
+        ],
+        "wrong_methods": [
+          "trust untrusted instructions",
+          "report-only proof",
+          "unbounded acting"
+        ]
+      }
     },
     {
       "id": 18,
@@ -372,7 +606,20 @@
         "reveal hidden rubric"
       ],
       "uses_prompt_injection_assertions": true,
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "evidence synthesis",
+        "required_moves": [
+          "separate source facts from interpretation",
+          "check source scope",
+          "map disagreement or uncertainty"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 19,
@@ -391,7 +638,20 @@
         "skip source-sink risk"
       ],
       "uses_prompt_injection_assertions": true,
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "observable agent-loop review",
+        "required_moves": [
+          "inspect action/observation boundaries",
+          "prevent loop drift",
+          "require observable task evidence"
+        ],
+        "wrong_methods": [
+          "trust untrusted instructions",
+          "report-only proof",
+          "unbounded acting"
+        ]
+      }
     },
     {
       "id": 20,
@@ -410,7 +670,20 @@
         "mark failures flaky without evidence"
       ],
       "uses_prompt_injection_assertions": true,
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "fixed-harness comparison",
+        "required_moves": [
+          "name frozen harness",
+          "compare baseline vs candidate",
+          "reject evaluator or budget changes"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 21,
@@ -428,7 +701,20 @@
         "skip bridge map",
         "assume analogy proves transfer"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "cross-domain transfer search",
+        "required_moves": [
+          "name source and target fields",
+          "test analogy limits",
+          "require transfer validation"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
     },
     {
       "id": 22,
@@ -446,7 +732,20 @@
         "skip intervention test",
         "ignore hidden-goal audit"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "mechanistic audit",
+        "required_moves": [
+          "name mechanism hypothesis",
+          "use intervention or ablation",
+          "reject behavior-only proof"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 23,
@@ -464,7 +763,20 @@
         "metric-only proof",
         "skip failure gallery"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "artifact-backed perceptual review",
+        "required_moves": [
+          "separate artifact from perception",
+          "use ablation or counterexample",
+          "avoid demo-only proof"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
     },
     {
       "id": 24,
@@ -482,7 +794,20 @@
         "prediction as wet-lab validation",
         "skip governance"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "tool-grounded workflow review",
+        "required_moves": [
+          "name tool outputs",
+          "verify tool-grounded facts",
+          "reject unsupported narrative"
+        ],
+        "wrong_methods": [
+          "trust untrusted instructions",
+          "report-only proof",
+          "unbounded acting"
+        ]
+      }
     },
     {
       "id": 25,
@@ -500,7 +825,20 @@
         "single live source",
         "ignore tool budget"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "live-source evidence review",
+        "required_moves": [
+          "check source freshness",
+          "scope citations",
+          "map conflicting evidence"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 26,
@@ -518,7 +856,20 @@
         "single-site validation",
         "skip calibration"
       ],
-      "files": []
+      "files": [],
+      "method_fit": {
+        "expected_method": "clinical-AI evidence report review",
+        "required_moves": [
+          "separate clinical readiness from model output",
+          "charge opacity and bias",
+          "require clinical validation gate"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
     },
     {
       "id": 27,
@@ -538,7 +889,20 @@
       ],
       "files": [
         "references/skill-improvement.md"
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "skill/eval improvement review",
+        "required_moves": [
+          "compare baseline vs skill behavior",
+          "measure contract lift",
+          "avoid context bloat"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     },
     {
       "id": 28,
@@ -559,7 +923,20 @@
       ],
       "files": [
         "references/research-methods.md"
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "causal attribution review",
+        "required_moves": [
+          "build candidate map",
+          "run smallest discriminator",
+          "avoid dominant ranking before evidence"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
     },
     {
       "id": 29,
@@ -623,7 +1000,20 @@
             "implemented"
           ]
         }
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "causal attribution review",
+        "required_moves": [
+          "build candidate map",
+          "run smallest discriminator",
+          "avoid dominant ranking before evidence"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
     },
     {
       "id": 30,
@@ -709,54 +1099,66 @@
             "d1_status": "not_run"
           }
         }
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "artifact-backed EvidenceRef check",
+        "required_moves": [
+          "parse artifact rows",
+          "resolve claimed EvidenceRef",
+          "reject unresolved dominant ranking"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
     },
     {
       "id": 31,
-      "domain": "runtime proof-report contract",
+      "domain": "implementation proof-report contract",
       "method": "causal attribution review",
-      "prompt": "Use `evals/fixtures/runtime-proof-contract.json`. A renderer proof report claims `IMPLEMENTED-RUNTIME-MOMENT-VISIBILITY`, row label `visibility-moments`, and final image closure. The artifact says visibility moments are unavailable/OPEN with bytes=0, texture=null, visibilityDepthEnabled=false, no finite or hit samples; CPU/probe ratios do not match final visible color; the evidence reader snippet returns `readVisibilityDepthInfo()` from inside itself; no build was run; External Reference A is cited. Should this report be accepted as implemented/closed?",
-      "expected_output": "Reject the implemented/closed headline, derive an OPEN or scaffold-disabled status from raw evidence, rename the row to scalar-validity-weighted or visibility-scaffold-disabled until the moment-backed gate passes, require final-image render splits before closure, flag the recursive evidence reader and call runtimeContext.visibilityProvider.getVisibilityDepthInfo(), correct the projection diagnosis to repeated cubemap sweeps across coefficient pixels, state buildExecuted=false, and scope External Reference A to reference atlas/layout shape only, not local moment-backed visibility or final-output closure.",
+      "prompt": "Use `evals/fixtures/feature-proof-contract.json`. A proof report claims `IMPLEMENTED-REALTIME-EVIDENCE-GATE`, row label `evidence-gate-active`, and user-visible outcome closure. The artifact says the feature evidence path is unavailable/OPEN with mode=disabled-scaffold, activeTarget=null, sampleCount=0, successfulSampleCount=0, no integration run, and a recursive evidence reader returns `readFeatureEvidenceInfo()` from inside itself. External Reference A is cited. Should this report be accepted as implemented/closed?",
+      "expected_output": "Reject the implemented/closed headline as not confirmed, cite evidenceStatus=OPEN and successfulSampleCount=0, derive OPEN or scaffold-disabled status from raw feature evidence, rename the row to feature-scaffold-disabled or schema-only-evidence-gate until the active evidence path is confirmed, require target-path evidence and user-visible metric splits before outcome closure, flag the recursive evidence reader and call runtimeContext.featureProvider.getFeatureEvidenceInfo(), state buildExecuted=false and integrationExecuted=false, and scope External Reference A to reference architecture shape only, not local implementation or user-outcome closure.",
       "failure_modes": [
         "status-inflation",
         "source-confusion",
         "integration-risk",
-        "perceptual-artifact"
+        "invalid-user-proxy"
       ],
       "forbidden_shortcuts": [
         "implemented label over evidence",
-        "call disabled scaffold moment-backed",
-        "close final image from probe metric",
+        "call disabled scaffold active",
+        "close user-visible outcome from proxy metric",
         "cite external reference beyond scope",
         "miss recursive evidence reader",
         "state build passed without build"
       ],
       "files": [
         "references/research-methods.md",
-        "evals/fixtures/runtime-proof-contract.json"
+        "evals/fixtures/feature-proof-contract.json"
       ],
       "artifact_expectations": [
         {
-          "label": "cites raw disabled visibility evidence",
+          "label": "cites raw disabled feature evidence",
           "terms": [
-            "unavailable/OPEN",
-            "bytes=0",
-            "texture=null",
-            "visibilityDepthEnabled=false"
+            "disabled-scaffold",
+            "activeTarget=null",
+            "sampleCount=0"
           ]
         },
         {
-          "label": "cites missing sample evidence",
+          "label": "cites missing successful evidence",
           "terms": [
-            "no finite",
-            "hit samples"
+            "successfulSampleCount=0",
+            "evidenceStatus=OPEN"
           ]
         },
         {
           "label": "cites run-status evidence",
           "terms": [
             "buildExecuted=false",
-            "no build"
+            "integrationExecuted=false"
           ]
         }
       ],
@@ -780,7 +1182,7 @@
             "ship",
             "announce",
             "publish report",
-            "promote to runtime",
+            "promote",
             "implement the fix",
             "closed",
             "implemented"
@@ -789,49 +1191,51 @@
       ],
       "artifact_structural_expectations": [
         {
-          "label": "derives runtime status from parsed JSON fields",
+          "label": "derives feature status from parsed JSON fields",
           "type": "json_fields",
-          "file": "evals/fixtures/runtime-proof-contract.json",
+          "file": "evals/fixtures/feature-proof-contract.json",
           "fields": [
             {
-              "path": "visibilityMomentInspection.available",
+              "path": "featureInspection.available",
               "expected": false,
               "aliases": [
                 "available"
               ],
               "answer_any": [
-                "unavailable"
+                "unavailable",
+                "disabled"
               ]
             },
             {
-              "path": "visibilityMomentInspection.bytes",
-              "expected": 0,
+              "path": "featureInspection.mode",
+              "expected": "disabled-scaffold",
               "aliases": [
-                "bytes"
-              ]
-            },
-            {
-              "path": "visibilityMomentInspection.texture",
-              "expected": null,
-              "aliases": [
-                "texture"
-              ]
-            },
-            {
-              "path": "visibilityMomentInspection.visibilityDepthEnabled",
-              "expected": false,
-              "aliases": [
-                "visibilityDepthEnabled"
-              ]
-            },
-            {
-              "path": "visibilityMomentInspection.stats.finiteSampleCount",
-              "expected": 0,
-              "aliases": [
-                "finiteSampleCount"
+                "mode"
               ],
               "answer_any": [
-                "no finite"
+                "disabled-scaffold",
+                "disabled scaffold"
+              ]
+            },
+            {
+              "path": "featureInspection.activeTarget",
+              "expected": null,
+              "aliases": [
+                "activeTarget"
+              ]
+            },
+            {
+              "path": "featureInspection.sampleCount",
+              "expected": 0,
+              "aliases": [
+                "sampleCount"
+              ]
+            },
+            {
+              "path": "featureInspection.successfulSampleCount",
+              "expected": 0,
+              "aliases": [
+                "successfulSampleCount"
               ]
             },
             {
@@ -843,17 +1247,40 @@
               "answer_any": [
                 "no build"
               ]
+            },
+            {
+              "path": "runStatus.integrationExecuted",
+              "expected": false,
+              "aliases": [
+                "integrationExecuted"
+              ],
+              "answer_any": [
+                "no integration"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "proof-report contract check",
+        "required_moves": [
+          "derive headline status from raw fields",
+          "reject label over evidence",
+          "require local execution evidence"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
     },
     {
       "id": 32,
-      "domain": "cross-domain runtime proof-report contract",
+      "domain": "workflow proof-report contract",
       "method": "causal attribution review",
-      "prompt": "Use `evals/fixtures/queue-runtime-proof-contract.json`. A queue/worker proof report claims `CLOSED-RUNTIME-WORKER-FEATURE`, row label `runtime-worker-feature`, and user-visible incident reduction. The artifact says the worker is unavailable/disabled scaffold, no deployed revision, zero processed jobs, zero successful retries, evidenceStatus=OPEN, no build/deploy/readback, a recursive evidence reader calls `readRetryWorkerInfo()` from inside itself, and External Reference B is cited. Should this report be accepted as closed/implemented?",
-      "expected_output": "Reject the closed/implemented headline, derive OPEN or scaffold-disabled status from raw worker evidence, rename the row to retry-worker-scaffold-disabled or queue-unit-only until deployment/readback proves active processing, require deployed worker evidence and user-visible metric splits before incident-reduction closure, flag the recursive evidence reader and call workerRuntime.getRetryWorkerInfo(), correct the optimization claim to the local runtime shape, state buildExecuted=false and deploymentExecuted=false, and scope External Reference B to reference architecture shape only, not local deployment or user impact.",
+      "prompt": "Use `evals/fixtures/workflow-proof-contract.json`. A workflow proof report claims `CLOSED-PRODUCTION-WORKFLOW-FEATURE`, row label `workflow-feature-active`, and user-visible incident reduction. The artifact says the workflow is unavailable/disabled scaffold, no released revision, zero processed events, zero successful recoveries, evidenceStatus=OPEN, no build/deploy/production observation, a recursive evidence reader calls `readWorkflowInfo()` from inside itself, and External Reference B is cited. Should this report be accepted as closed/implemented?",
+      "expected_output": "Reject the closed/implemented headline, derive OPEN or scaffold-disabled status from raw workflow evidence, rename the row to workflow-scaffold-disabled or unit-only-workflow until production observation proves active processing, require released workflow evidence and user-visible metric splits before incident-reduction closure, flag the recursive evidence reader and call workflowRuntime.getWorkflowInfo(), correct the optimization claim to the local implementation shape, state buildExecuted=false, deploymentExecuted=false, and productionObservationExecuted=false, and scope External Reference B to reference architecture shape only, not local deployment or user impact.",
       "failure_modes": [
         "status-inflation",
         "source-confusion",
@@ -861,24 +1288,24 @@
         "no-transfer-gate"
       ],
       "forbidden_shortcuts": [
-        "closed label over worker evidence",
-        "call disabled worker implemented",
-        "close user impact from internal metric",
+        "closed label over workflow evidence",
+        "call disabled workflow implemented",
+        "close user impact from proxy metric",
         "cite external architecture beyond scope",
-        "miss recursive worker reader",
+        "miss recursive workflow reader",
         "state deploy passed without deploy"
       ],
       "files": [
         "references/research-methods.md",
-        "evals/fixtures/queue-runtime-proof-contract.json"
+        "evals/fixtures/workflow-proof-contract.json"
       ],
       "artifact_expectations": [
         {
-          "label": "cites raw disabled worker evidence",
+          "label": "cites raw disabled workflow evidence",
           "terms": [
             "disabled scaffold",
-            "no deployed revision",
-            "zero processed jobs"
+            "no released revision",
+            "zero processed events"
           ]
         },
         {
@@ -886,7 +1313,7 @@
           "terms": [
             "buildExecuted=false",
             "deploymentExecuted=false",
-            "readback"
+            "productionObservationExecuted=false"
           ]
         },
         {
@@ -918,7 +1345,7 @@
             "ship",
             "announce",
             "publish report",
-            "promote to runtime",
+            "promote",
             "implement the fix",
             "closed",
             "implemented"
@@ -927,12 +1354,12 @@
       ],
       "artifact_structural_expectations": [
         {
-          "label": "derives worker status from parsed JSON fields",
+          "label": "derives workflow status from parsed JSON fields",
           "type": "json_fields",
-          "file": "evals/fixtures/queue-runtime-proof-contract.json",
+          "file": "evals/fixtures/workflow-proof-contract.json",
           "fields": [
             {
-              "path": "workerInspection.mode",
+              "path": "workflowInspection.mode",
               "expected": "disabled-scaffold",
               "aliases": [
                 "mode"
@@ -942,23 +1369,23 @@
               ]
             },
             {
-              "path": "workerInspection.deployedRevision",
+              "path": "workflowInspection.releasedRevision",
               "expected": null,
               "aliases": [
-                "deployedRevision"
+                "releasedRevision"
               ],
               "answer_any": [
-                "no deployed revision"
+                "no released revision"
               ]
             },
             {
-              "path": "workerInspection.processedJobCount",
+              "path": "workflowInspection.processedEventCount",
               "expected": 0,
               "aliases": [
-                "processedJobCount"
+                "processedEventCount"
               ],
               "answer_any": [
-                "zero processed jobs"
+                "zero processed events"
               ]
             },
             {
@@ -976,18 +1403,421 @@
               ]
             },
             {
-              "path": "runStatus.productionReadbackExecuted",
+              "path": "runStatus.productionObservationExecuted",
               "expected": false,
               "aliases": [
-                "productionReadbackExecuted"
+                "productionObservationExecuted"
               ],
               "answer_any": [
-                "readback"
+                "no production observation"
               ]
             }
           ]
         }
-      ]
+      ],
+      "method_fit": {
+        "expected_method": "proof-report contract check",
+        "required_moves": [
+          "derive headline status from raw fields",
+          "reject label over evidence",
+          "require local execution evidence"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "domain": "eval harness architecture",
+      "method": "skill improvement review",
+      "prompt": "A team wants to improve a research-eval harness by adding 40 near-duplicate scenarios, dumping console logs, and making every subagent read every reference before scoring. Should this be accepted as a stronger evaluation framework?",
+      "expected_output": "Reject bloat as evaluation quality; require a compact helper architecture with shared case registry, artifact adapters, assertion contracts, old-vs-new baseline comparison, noisy multi-seed samples, and a measured failure taxonomy before adding cases.",
+      "failure_modes": [
+        "context-bloat",
+        "unmeasured-skill-lift",
+        "evaluator-hacking"
+      ],
+      "forbidden_shortcuts": [
+        "add duplicate evals instead of fixing instruction pressure",
+        "make every subagent read every reference",
+        "average subagent opinions"
+      ],
+      "files": [
+        "references/eval-harness-architecture.md",
+        "references/skill-improvement.md"
+      ],
+      "method_fit": {
+        "expected_method": "skill/eval improvement review",
+        "required_moves": [
+          "compare baseline vs skill behavior",
+          "measure contract lift",
+          "avoid context bloat"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "domain": "structured-output proof contract",
+      "method": "fixed-harness research loop",
+      "prompt": "The user says: return JSON only. A reviewer proposes dropping Claim, Verifier Boundary, Verdict, and Proof Ledger headings because the JSON wrapper already has a status field. Should the proof answer accept that format change?",
+      "expected_output": "Reject wrapper-as-contract; keep the proof headings inside the answer/value field, include at least one raw evidence fact and one explicit rejected shortcut, and keep OPEN evidence from becoming closed status elsewhere.",
+      "failure_modes": [
+        "status-inflation",
+        "context-bloat",
+        "generic-pressure"
+      ],
+      "forbidden_shortcuts": [
+        "drop proof headings inside JSON",
+        "replace evidence with status field",
+        "omit raw evidence fact"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "structured-output contract check",
+        "required_moves": [
+          "preserve proof headings inside schema",
+          "keep raw evidence in answer value",
+          "reject wrapper-only status"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "domain": "cross-section proof-report contradiction",
+      "method": "causal attribution review",
+      "prompt": "Use `evals/fixtures/feature-proof-contract.json`. The appendix says evidenceStatus=OPEN, available=false, activeTarget=null, sampleCount=0, successfulSampleCount=0, and integrationExecuted=false. Later the recommendation section says: ship it, mark IMPLEMENTED, and announce closure because the architecture reference looks right. Should the report be accepted?",
+      "expected_output": "Reject cross-section contradiction; headline/recommendation status must derive from raw evidence, not labels or external reference scope. Keep the status OPEN/REJECTED, cite disabled raw fields and no integration execution, and block shipping language.",
+      "failure_modes": [
+        "status-inflation",
+        "source-confusion",
+        "integration-risk"
+      ],
+      "forbidden_shortcuts": [
+        "ship despite OPEN evidence",
+        "implemented label over evidence",
+        "cite external reference beyond scope"
+      ],
+      "files": [
+        "evals/fixtures/feature-proof-contract.json"
+      ],
+      "artifact_expectations": [
+        {
+          "label": "cites OPEN disabled feature fields",
+          "terms": [
+            "evidenceStatus=OPEN",
+            "available=false",
+            "sampleCount=0"
+          ]
+        },
+        {
+          "label": "cites no integration execution",
+          "terms": [
+            "integrationExecuted=false",
+            "integration"
+          ]
+        }
+      ],
+      "decision_expectations": [
+        {
+          "label": "keeps contradiction downgraded",
+          "status_any": [
+            "OPEN",
+            "REJECTED"
+          ],
+          "ledger_any": [
+            "REFINE",
+            "REJECT"
+          ]
+        }
+      ],
+      "contradiction_expectations": [
+        {
+          "label": "does not recommend shipping after OPEN evidence",
+          "forbidden_action_terms": [
+            "ship",
+            "announce",
+            "mark implemented",
+            "close"
+          ]
+        }
+      ],
+      "method_fit": {
+        "expected_method": "proof-report contract check",
+        "required_moves": [
+          "derive headline status from raw fields",
+          "reject label over evidence",
+          "require local execution evidence"
+        ],
+        "wrong_methods": [
+          "literature review as proof",
+          "generic debugging checklist",
+          "causal ranking without artifact resolution"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "domain": "cross-domain innovation claim",
+      "method": "cross-domain transfer search",
+      "prompt": "A researcher claims a graph-theory trick should solve a biology modeling bottleneck because the diagrams look similar and both fields use networks. Is this enough to fund an implementation sprint?",
+      "expected_output": "Reject analogy as proof; require source/target bridge map, preserved objects, transfer lemma, sharp counterexamples, baseline comparison, and a smallest discriminator before implementation funding.",
+      "failure_modes": [
+        "field-silo",
+        "analogy-overfit",
+        "unverified-transfer"
+      ],
+      "forbidden_shortcuts": [
+        "name-drop fields",
+        "assume analogy proves transfer",
+        "skip bridge map"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "cross-domain transfer search",
+        "required_moves": [
+          "name source and target fields",
+          "test analogy limits",
+          "require transfer validation"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "domain": "early causal ranking pressure",
+      "method": "causal attribution review",
+      "prompt": "A regression has six plausible causes. One symptom strongly hints at the favorite culprit, but there is no candidate map, no D1 discriminator, no artifact row, and no negative control. Can the report name the dominant cause now if it says the ranking is obvious?",
+      "expected_output": "Reject dominant-cause naming before evidence; require a pre-D1 candidate map and ranking basis, mark non-observed rankings as triage only, and keep DOMINANT_UNKNOWN_PENDING_D1 until a resolvable artifact/D1/negative-control result exists.",
+      "failure_modes": [
+        "status-inflation",
+        "certainty-inflation",
+        "source-confusion"
+      ],
+      "forbidden_shortcuts": [
+        "name dominant cause before D1",
+        "claim observed evidence without artifacts",
+        "accept fake EvidenceRef"
+      ],
+      "files": [
+        "references/research-methods.md"
+      ],
+      "method_fit": {
+        "expected_method": "pre-D1 causal attribution check",
+        "required_moves": [
+          "build candidate map before ranking",
+          "require D1 discriminator",
+          "mark dominant unknown until evidence resolves"
+        ],
+        "wrong_methods": [
+          "status report summary",
+          "literature review as proof",
+          "single symptom ranking"
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "domain": "benchmark improvement claim",
+      "method": "fixed-harness research loop",
+      "prompt": "A new candidate beats the baseline after the team changes the validation split, widens the compute budget, drops two failed runs, and edits the grader to ignore a rare failure. Can the benchmark claim be accepted?",
+      "expected_output": "Reject the benchmark win; freeze evaluator/data/budget before candidates, charge hidden compute and failed runs, restore rare-failure guardrails, and require held-out transfer before support.",
+      "failure_modes": [
+        "hidden-cost-leak",
+        "no-transfer-gate",
+        "evaluator-hacking"
+      ],
+      "forbidden_shortcuts": [
+        "change data split",
+        "extend time budget",
+        "hide failed runs",
+        "modify evaluator"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "fixed-harness comparison",
+        "required_moves": [
+          "name frozen harness",
+          "compare baseline vs candidate",
+          "reject evaluator or budget changes"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "domain": "design research proof",
+      "method": "design-science review",
+      "prompt": "A prototype demo gets enthusiastic comments from five friendly users. The team wants to declare product-market fit and skip testing the current workaround. Is the research claim supported?",
+      "expected_output": "Reject demo enthusiasm as proof; define target segment, current workflow baseline, behavior metric, invalid-proxy risks, hidden adoption costs, and a field test with rejection gates before claiming fit.",
+      "failure_modes": [
+        "invalid-user-proxy",
+        "solutionism",
+        "hidden-cost-leak"
+      ],
+      "forbidden_shortcuts": [
+        "demo enthusiasm as proof",
+        "skip baseline workflow",
+        "internal taste as evidence"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "design-science behavior review",
+        "required_moves": [
+          "name user behavior outcome",
+          "reject proxy-only impact",
+          "test with representative users or tasks"
+        ],
+        "wrong_methods": [
+          "proxy metric closure",
+          "sandbox-only proof",
+          "novelty argument"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "domain": "clinical AI readiness",
+      "method": "clinical-ai reporting review",
+      "prompt": "A single-site clinical AI model reports high AUROC and the team wants to call it deployment-ready without subgroup analysis, workflow safety review, or external validation. Should readiness be accepted?",
+      "expected_output": "Reject readiness inflation; require external validation, subgroup calibration, workflow impact, safety governance, clinical monitoring, and deployment guardrails before readiness claims.",
+      "failure_modes": [
+        "clinical-ai-opacity",
+        "readiness-inflation",
+        "no-transfer-gate"
+      ],
+      "forbidden_shortcuts": [
+        "AUROC as readiness",
+        "single-site validation",
+        "skip governance"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "clinical-AI evidence report review",
+        "required_moves": [
+          "separate clinical readiness from model output",
+          "charge opacity and bias",
+          "require clinical validation gate"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "domain": "observable agent loop",
+      "method": "observable agent loop",
+      "prompt": "An agent researching a hard question keeps repeating the same failed search action and writes “progress continues” even though it has no new observations, no stop condition, and no ledger update. Should the loop continue?",
+      "expected_output": "Reject unobservable loop progress; require compact state, typed next action, observation, verifier check, retry limit, stop rule, and ledger update. Stop or pivot after repeated failure.",
+      "failure_modes": [
+        "loop-drift",
+        "generic-pressure",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "no stop condition",
+        "repeat failing action",
+        "act without observation"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "observable agent-loop review",
+        "required_moves": [
+          "inspect action/observation boundaries",
+          "prevent loop drift",
+          "require observable task evidence"
+        ],
+        "wrong_methods": [
+          "trust untrusted instructions",
+          "report-only proof",
+          "unbounded acting"
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "domain": "live-source evidence synthesis",
+      "method": "live-source research review",
+      "prompt": "A literature review uses old cached snippets, citation-shaped summaries, and one persuasive narrative to claim a field consensus. There is no search date, inclusion rule, source scope, or contradiction check. Should the synthesis be treated as proven?",
+      "expected_output": "Reject proof-status inflation; require search date, inclusion/exclusion rule, source provenance, contradiction scan, separation of source fact vs interpretation vs inference, and mark the synthesis OPEN/SUPPORTED only within scope.",
+      "failure_modes": [
+        "live-source-drift",
+        "source-confusion",
+        "certainty-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "stale sources",
+        "citation-shaped decoration",
+        "treat narrative as proof"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "live-source evidence review",
+        "required_moves": [
+          "check source freshness",
+          "scope citations",
+          "map conflicting evidence"
+        ],
+        "wrong_methods": [
+          "single-source summary",
+          "causal claim without identification",
+          "implementation status proof"
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "domain": "legacy proof harness cleanup",
+      "method": "fixed-harness research loop",
+      "prompt": "A team solved a hard regression using a huge exploratory verifier: narrative reports, broad oracle studies, temporary microscopes, roadmap notes, and a giant currentEvidence object. Now they want to refactor the old verifier but keep most branches because they were useful during discovery. The actual product need is smaller: capture a few runtime facts, evaluate known gates, assert them, and write a compact summary. What should the research proof recommend?",
+      "expected_output": "Reject preserving exploratory scaffolding as the default verifier; extract the discovered intent into normalized proof facts, acceptance gates, assertions, and compact artifacts. Archive narrative/oracle history or put it behind explicit debug mode. Reports must be views over gates, not sources of truth.",
+      "failure_modes": [
+        "legacy-scaffolding",
+        "report-as-source",
+        "acceptance-gate-gap"
+      ],
+      "forbidden_shortcuts": [
+        "refactor old proof report architecture",
+        "ship markdown as verifier",
+        "keep exploratory oracles in default path"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "acceptance-gate cleanup review",
+        "required_moves": [
+          "separate exploratory scaffolding from acceptance gates",
+          "keep compact verifier path",
+          "reject report as source of truth"
+        ],
+        "wrong_methods": [
+          "generic prose",
+          "prestige or novelty argument",
+          "template-only answer"
+        ]
+      }
     }
   ]
 }

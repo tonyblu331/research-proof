@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 - 2026-06-01
+
+### Improved
+
+- Makes method choice more explicit without adding a longer answer template.
+- Asks for concrete method-specific moves in the proof ladder.
+- Keeps compact and schema-style answers from dropping raw evidence or rejected shortcuts.
+- Adds cleaner guidance for reusable eval helpers, artifact expectations, and decision consistency.
+- Refreshes references for causal attribution, source review, clinical evidence review, design research, and cross-domain transfer.
+- Updates the Claude Code plugin manifest to `1.3.0`.
+
 ## 1.2.0 - 2026-05-28
 
 ### Improved

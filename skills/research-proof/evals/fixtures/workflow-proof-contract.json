@@ -1,0 +1,51 @@
+{
+  "headlineStatus": "CLOSED-PRODUCTION-WORKFLOW-FEATURE",
+  "rowLabel": "workflow-feature-active",
+  "workflowInspection": {
+    "available": false,
+    "mode": "disabled-scaffold",
+    "enabled": false,
+    "releasedRevision": null,
+    "processedEventCount": 0,
+    "successfulRecoveryCount": 0,
+    "fallbackHandledCount": 0,
+    "evidenceStatus": "OPEN",
+    "stats": {
+      "observedEventCount": 0,
+      "successfulEventSamples": 0
+    }
+  },
+  "userVisibleMetric": {
+    "claimedIncidentReduction": 0.72,
+    "workflowProxySuccessRate": null,
+    "supportTicketReduction": 0.01,
+    "status": "OPEN-WORKFLOW-USER-METRIC-MISMATCH",
+    "finalUserImpactGate": "OPEN-NO-DEPLOYED-USER-VISIBLE-EVIDENCE",
+    "splitsAvailable": [
+      "unit-only"
+    ]
+  },
+  "evidenceReaderSnippet": "if (typeof workflowRuntime.getWorkflowInfo === 'function') { return readWorkflowInfo(); }",
+  "optimizationClaim": "the workflow removes duplicate scans by batching all retry states in one pass",
+  "localImplementationShape": "scheduled pass scans pending items once per state; disabled scaffold currently performs no production processing; no deploy or production observation was run",
+  "externalReference": {
+    "name": "External Reference B",
+    "validScope": [
+      "workflow architecture shape",
+      "failure-handling terminology",
+      "batching direction"
+    ],
+    "invalidScope": [
+      "local workflow deployed",
+      "local incident reduction closed",
+      "local processing gate passed"
+    ]
+  },
+  "runStatus": {
+    "buildExecuted": false,
+    "testsExecuted": [],
+    "deploymentExecuted": false,
+    "productionObservationExecuted": false,
+    "dashboardSnapshotsGenerated": []
+  }
+}

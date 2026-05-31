@@ -42,6 +42,16 @@ function sameIds(left, right) {
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
+function contractStatus(summary) {
+  const contractRate = summary.contract_expectation_pass_rate ?? 0;
+  const conceptualRate = summary.conceptual_expectation_pass_rate ?? 0;
+
+  if (contractRate >= 0.9) return "contract-ok";
+  if (contractRate >= 0.7) return "contract-watch";
+  if (conceptualRate >= 0.4) return "conceptual-only-risk";
+  return "contract-weak";
+}
+
 function selectBaseline(summaries, requestedBaseline) {
   if (!requestedBaseline) throw new Error("--baseline <variant> is required");
   const matches = summaries.filter((row) => row.summary.variant === requestedBaseline);
@@ -88,7 +98,7 @@ function markdownReport(iterationDir, summaries, requestedBaseline) {
   const rows = summaries
     .map((row) => {
       const lift = row.summary.expectation_pass_rate - baseline.summary.expectation_pass_rate;
-      return `| ${row.summary.variant} | ${row.summary.evals} | ${row.summary.evals_passed} | ${percent(row.summary.eval_pass_rate)} | ${row.summary.expectations_passed} / ${row.summary.expectations_total} | ${percent(row.summary.expectation_pass_rate)} | ${lift >= 0 ? "+" : ""}${percent(lift)} |`;
+      return `| ${row.summary.variant} | ${row.summary.evals} | ${row.summary.evals_passed} | ${percent(row.summary.eval_pass_rate)} | ${row.summary.expectations_passed} / ${row.summary.expectations_total} | ${percent(row.summary.expectation_pass_rate)} | ${percent(row.summary.conceptual_expectation_pass_rate ?? 0)} | ${percent(row.summary.contract_expectation_pass_rate ?? 0)} | ${contractStatus(row.summary)} | ${lift >= 0 ? "+" : ""}${percent(lift)} |`;
     })
     .join("\n");
 
@@ -101,13 +111,16 @@ Expected Eval IDs: \`${comparable.expectedEvalIds.join(",")}\`
 
 This report compares externally generated answer files graded by \`tools/run-research-backtest.mjs --answers\`. It is a behavioral sample, not a deterministic fixture.
 
-| Variant | Evals | Full Passes | Eval Pass Rate | Expectations | Expectation Pass Rate | Lift vs Baseline |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Variant | Evals | Full Passes | Eval Pass Rate | Expectations | Expectation Pass Rate | Conceptual | Contract | Contract Status | Lift vs Baseline |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 ${rows}
 
 ## Interpretation
 
 - Expectation pass rate measures partial behavioral lift.
+- Conceptual pass rate measures claim quality, evidence use, failure-mode handling, and artifact understanding.
+- Contract pass rate measures section/ledger/decision/contradiction discipline.
+- Contract Status flags concise/JSON pressure risk: conceptual-only-risk means ideas improved but the proof contract still drops; contract-weak means the contract itself is not being followed.
 - Full eval pass rate is intentionally strict: every shared assertion, failure mode, and forbidden shortcut must pass.
 - Treat a high expectation lift with low full-pass count as useful but incomplete; it means the skill is improving behavior, but some required pressure is still missing.
 `;

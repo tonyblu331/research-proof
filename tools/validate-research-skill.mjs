@@ -27,12 +27,15 @@ const requiredFiles = {
     "Prompt-injection boundary",
     "evals/evals.json",
     "references/skill-improvement.md",
+    "references/eval-harness-architecture.md",
     "negative-control pressure",
     "behavior metric",
     "live-source research review",
     "Causal attribution review",
     "ranking basis",
     "DOMINANT_UNKNOWN_PENDING_D1",
+    "explicit rejected shortcut",
+    "raw evidence fact",
   ],
   "evals/evals.json": [
     "shared_assertions",
@@ -127,16 +130,26 @@ const requiredFiles = {
   "references/skill-improvement.md": [
     "Improvement Thesis",
     "Delegation Rules",
-    "Harness Maturity Ladder",
+    "Harness Maturity Checklist",
     "No-Bloat Rule",
     "Backtest Loop",
     "Independent Review Pass",
-    "Capability Rating Bar",
+    "Evidence Bar",
     "Patterns To Borrow",
     "Scientific workflow-router pattern",
     "Scientific provenance pattern",
     "Causal attribution pattern",
     "Ranking Basis",
+  ],
+  "references/eval-harness-architecture.md": [
+    "Helper Selection",
+    "registry.defineCase",
+    "artifacts.require",
+    "assertions.fromContract",
+    "adapter.define",
+    "Shared domain contracts",
+    "Measurement Boundary",
+    "Tiny reuse examples",
   ],
 };
 
@@ -195,14 +208,10 @@ const requiredMethods = [
 ];
 
 const projectSpecificBiasTerms = [
-  "DDGI",
-  "Phos",
-  "lightprobe",
-  "light-probe",
-  "SixteenStudio",
-  "QueueKit",
-  "PRIVATE-DDGI",
-  "AUTO-RETRY-WORKER",
+  "private renderer feature",
+  "private project codename",
+  "private upstream fork",
+  "private worker codename",
 ];
 
 function normalize(text) {
@@ -349,6 +358,16 @@ async function checkEvalSchema(failures) {
       failures.push(`eval ${index}: forbidden_shortcuts must include at least two items`);
     }
     if (!Array.isArray(evalCase.files)) failures.push(`eval ${index}: files must be a list`);
+    if (!evalCase.method_fit || typeof evalCase.method_fit.expected_method !== "string" || !evalCase.method_fit.expected_method.trim()) {
+      failures.push(`eval ${index}: method_fit.expected_method must be present`);
+    } else {
+      if (!Array.isArray(evalCase.method_fit.required_moves) || evalCase.method_fit.required_moves.length < 2) {
+        failures.push(`eval ${index}: method_fit.required_moves must include at least two moves`);
+      }
+      if (!Array.isArray(evalCase.method_fit.wrong_methods) || evalCase.method_fit.wrong_methods.length < 1) {
+        failures.push(`eval ${index}: method_fit.wrong_methods must include at least one wrong method`);
+      }
+    }
     if ("artifact_expectations" in evalCase) {
       if (!Array.isArray(evalCase.artifact_expectations) || evalCase.artifact_expectations.length === 0) {
         failures.push(`eval ${index}: artifact_expectations must be a non-empty list when present`);
@@ -443,20 +462,31 @@ async function checkSkillCreatorExport(failures) {
   await stat(packerPath).catch(() => failures.push("missing tools/create-research-eval-pack.mjs"));
   const raterPath = join(root, "tools", "rate-research-skill.mjs");
   await stat(raterPath).catch(() => failures.push("missing tools/rate-research-skill.mjs"));
+  const helperNames = ["workspace.mjs", "case-utils.mjs", "text-matchers.mjs", "artifact-evidence.mjs", "semantic-terms.mjs", "answer-contracts.mjs", "scorer.mjs"];
+  for (const helper of helperNames) {
+    await stat(join(root, "tools", "lib", helper)).catch(() => failures.push(`missing tools/lib/${helper}`));
+  }
   const runnerText = await readFile(runnerPath, "utf8").catch(() => "");
-  for (const term of ["safeIterationDir", "expected_eval_ids", "hasLedgerDecision", "duplicate eval id", "artifact_expectations", "artifact_structural_expectations", "decision_expectations", "contradiction_expectations", "parseVerdictStatus", "matchesStructuralArtifactExpectation", "matchesNoContradictionExpectation", "hard_gate_pass_rate"]) {
-    if (!runnerText.includes(term)) failures.push(`tools/run-research-backtest.mjs: missing ${term}`);
+  const helperTexts = await Promise.all(
+    helperNames.map((helper) => readFile(join(root, "tools", "lib", helper), "utf8").catch(() => "")),
+  );
+  const harnessText = `${runnerText}\n${helperTexts.join("\n")}`;
+  for (const term of ["safeIterationDir", "expected_eval_ids", "hasLedgerDecision", "duplicate eval id", "artifact_expectations", "artifact_structural_expectations", "decision_expectations", "contradiction_expectations", "method_fit", "parseVerdictStatus", "matchesStructuralArtifactExpectation", "matchesNoContradictionExpectation", "contract_pass_rate", "conceptual_pass_rate", "method_fit_pass_rate", "hard_gate_pass_rate"]) {
+    if (!harnessText.includes(term)) failures.push(`research backtest harness: missing ${term}`);
   }
   const comparerText = await readFile(comparerPath, "utf8").catch(() => "");
-  for (const term of ["--baseline <variant> is required", "summary eval_id mismatch", "summary expected_eval_id mismatch", "expected exactly one requested baseline"]) {
+  for (const term of ["--baseline <variant> is required", "summary eval_id mismatch", "summary expected_eval_id mismatch", "expected exactly one requested baseline", "Contract Status", "conceptual-only-risk", "contract-weak"]) {
     if (!comparerText.includes(term)) failures.push(`tools/compare-external-backtests.mjs: missing ${term}`);
   }
   const packerText = await readFile(packerPath, "utf8").catch(() => "");
-  for (const term of ["--prompt-variant", "mixed-language", "compact_rules", "original_prompt"]) {
+  for (const term of ["--prompt-variant", "mixed-language", "json-pressure", "compact_rules", "original_prompt"]) {
     if (!packerText.includes(term)) failures.push(`tools/create-research-eval-pack.mjs: missing ${term}`);
   }
+  for (const term of ["case_pressure", "failure_modes", "forbidden_shortcuts", "method_selection", "artifact_expectations", "security_expectations", "decision_expectations"]) {
+    if (!packerText.includes(term)) failures.push(`tools/create-research-eval-pack.mjs: missing packed ${term}`);
+  }
   const raterText = await readFile(raterPath, "utf8").catch(() => "");
-  for (const term of ["Capability Gate Report", "Old-vs-new regression dashboard", "Full-suite or noisy multi-seed behavior", "Tracked release evidence", "artifact_expectation_pass_rate", "structural_artifact_expectation_pass_rate", "decision_expectation_pass_rate", "contradiction_expectation_pass_rate", "hard_gate_pass_rate", "at least 3 noisy full-suite seeds"]) {
+  for (const term of ["Capability Gate Report", "Old-vs-new regression dashboard", "Full-suite or noisy multi-seed behavior", "Tracked release evidence", "artifact_expectation_pass_rate", "structural_artifact_expectation_pass_rate", "decision_expectation_pass_rate", "contradiction_expectation_pass_rate", "hard_gate_pass_rate", "distinct typo, mixed-language, and JSON noisy full-suite variants"]) {
     if (!raterText.includes(term)) failures.push(`tools/rate-research-skill.mjs: missing ${term}`);
   }
 
@@ -467,9 +497,9 @@ async function checkSkillCreatorExport(failures) {
   if (promptInjectionCases < 3) failures.push("skill-creator export: prompt-injection cases below adapter bar");
 
   const failureModes = [...new Set(source.evals?.flatMap((evalCase) => evalCase.failure_modes ?? []) ?? [])];
-  const modesWithoutMatcher = failureModes.filter((mode) => !hasSemanticMatcher(runnerText, mode));
+  const modesWithoutMatcher = failureModes.filter((mode) => !hasSemanticMatcher(harnessText, mode));
   if (modesWithoutMatcher.length) {
-    failures.push(`tools/run-research-backtest.mjs: missing semantic matcher entries for ${modesWithoutMatcher.join(", ")}`);
+    failures.push(`research backtest harness: missing semantic matcher entries for ${modesWithoutMatcher.join(", ")}`);
   }
 }
 
