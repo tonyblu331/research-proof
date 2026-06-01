@@ -4,6 +4,12 @@
 
 Pressure-test research claims with falsifiable evidence plans, adversarial checks, frozen verifiers, evidence certainty checks, and proof ledgers.
 
+## Why this exists
+
+Agents are too eager to implement.
+
+Research Proof forces them to state the claim, freeze the verifier, name rejection gates, charge hidden costs, and update a proof ledger before moving forward.
+
 The mental model behind Research Proof is simple: treat every promising idea as a claim under test. Borrow the habits that strong research teams use across AI, medicine, mathematics, engineering, and design: freeze the verifier, separate evidence from interpretation, search for counterexamples, charge hidden costs, and only upgrade confidence when the claim survives transfer pressure. References shape the method; they are never treated as proof of a user claim.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
@@ -116,6 +122,53 @@ Good fits:
 - research-program strategy and funding decisions
 - adversarial follow-up tests
 
+## Tiny Before / After Examples
+
+### Vague benchmark claim
+
+Before:
+
+```text
+Our new retrieval strategy beats the baseline.
+```
+
+After:
+
+```text
+Claim: On frozen dataset D, candidate retrieval C beats baseline B only if answer accuracy improves by at least 5 points, p95 latency stays under budget, and no added manual labeling is required.
+Rejection Gates: Reject if the evaluator changes, wins only on visible examples, hides latency cost, or fails a held-out query family.
+```
+
+### Messy research paper claim
+
+Before:
+
+```text
+This paper proves the method generalizes.
+```
+
+After:
+
+```text
+Claim: The paper supports generalization only for domain D, metric M, and comparison B used in the study.
+Enemy Terms: Dataset leakage, weak baselines, missing ablations, narrow distribution, and author interpretation separated from measured results.
+```
+
+### Agent loop claim
+
+Before:
+
+```text
+The agent can improve the repo by looping on issues overnight.
+```
+
+After:
+
+```text
+Verifier Boundary: Freeze issues, tests, budgets, writable files, and review authority before the loop starts.
+Rejection Gates: Reject if the agent edits the verifier, creates duplicate work, exceeds budget, needs manual cleanup, or cannot reproduce the ledger from evidence.
+```
+
 ## What It Produces
 
 Research Proof forces the agent to define:
@@ -134,6 +187,12 @@ Next Pressure
 ```
 
 Evidence is labeled as `PROVEN`, `SUPPORTED`, `REJECTED`, or `OPEN`.
+
+## Not a magic proof machine
+
+Repo evidence is not universal proof. Research Proof improves research discipline by making the claim, verifier, rejection gates, hidden costs, and ledger explicit, but transfer still needs held-out or production-style validation.
+
+That honesty is part of the product.
 
 ## Quick Example
 
