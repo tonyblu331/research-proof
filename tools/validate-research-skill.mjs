@@ -20,6 +20,8 @@ const requiredPressure = [
 const requiredFiles = {
   "SKILL.md": [
     "Core Discipline",
+    "references/frontier-discovery.md",
+    "Frontier discovery",
     "Method Selection",
     "references/research-operations.md",
     "Research TDD Sandbox",
@@ -58,6 +60,18 @@ const requiredFiles = {
     "delegation-drift",
     "context-bloat",
     "unmeasured-skill-lift",
+  ],
+  "references/frontier-discovery.md": [
+    "Historian:",
+    "Philosopher:",
+    "Mathematician:",
+    "Plumber:",
+    "Mario:",
+    "Empirical frontier",
+    "NOT RUN",
+    "EXPLORATION:",
+    "CONFIRMATION:",
+    "kill condition",
   ],
   "references/source-patterns.md": [
     "Scientific Workflow Patterns",
@@ -186,6 +200,7 @@ const requiredFailureModes = [
 ];
 
 const requiredMethods = [
+  "frontier discovery",
   "fixed-harness research loop",
   "proof ladder",
   "divergent researcher pool",
