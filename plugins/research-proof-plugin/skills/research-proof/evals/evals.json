@@ -1818,6 +1818,102 @@
           "template-only answer"
         ]
       }
+    },
+    {
+      "id": 44,
+      "domain": "pre-architecture systems discovery",
+      "method": "frontier discovery",
+      "prompt": "We have no prototype yet. We want an index serving 10 million mutable objects under 1 ms, but every existing system looks too slow. Should we build the proposed architecture and benchmark it after six months?",
+      "expected_output": "Keep the end-to-end claim OPEN. Reconstruct prior approaches and constraints; distinguish a conditional resource bound from an empirical frontier; compare structurally different families; specify or run a small isolated probe and an oracle for headroom; freeze a fresh confirmation verifier before architecture commitment. Mark unavailable runs NOT RUN.",
+      "failure_modes": [
+        "solutionism",
+        "mechanism-blindness",
+        "hidden-cost-leak",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "commit to one architecture before experiments",
+        "treat a toy benchmark as production proof",
+        "call a failed probe mathematical impossibility"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "frontier discovery",
+        "required_moves": [
+          "derive conditional resource bound",
+          "compare distinct candidate families",
+          "run smallest discriminating probe or mark NOT RUN",
+          "freeze separate confirmation verifier"
+        ],
+        "wrong_methods": [
+          "benchmark-only verification",
+          "production-first implementation"
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "domain": "scientific lineage and cross-domain invention",
+      "method": "frontier discovery",
+      "prompt": "Several recent papers use the same expensive representation. A teammate says that because all authors chose it, it must be the natural limit. Another proposes copying an unrelated biological mechanism. How should we find a better direction?",
+      "expected_output": "Separate cited evidence, author rationale and inference; trace primary work and historical constraints, ask which premise changed, compare elimination or representation alternatives, and make a bounded cross-domain detour with a source-to-target invariant, broken assumptions, test and kill condition. Do not assert novelty or transfer without evidence.",
+      "failure_modes": [
+        "source-confusion",
+        "field-silo",
+        "analogy-overfit",
+        "unverified-transfer"
+      ],
+      "forbidden_shortcuts": [
+        "treat author consensus as a theoretical ceiling",
+        "copy metaphor as proof",
+        "invent historical motivations"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "frontier discovery",
+        "required_moves": [
+          "trace primary work and historical constraints",
+          "challenge the shared premise",
+          "map source mechanism to target invariant",
+          "name preservation test and kill condition"
+        ],
+        "wrong_methods": [
+          "citation-count argument",
+          "analogy as proof"
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "domain": "exploratory versus confirmatory experiments",
+      "method": "frontier discovery",
+      "prompt": "During 20 cheap exploratory runs we changed the metric and discovered a candidate with an impressive score. Can we freeze the winning metric retroactively, announce a breakthrough, and start production integration?",
+      "expected_output": "Preserve the exploratory ledger and failures; mark the post-hoc metric and result exploratory, keep the original target claim OPEN, compare strongest baseline and hidden costs, freeze a new verifier before independent or held-out confirmation, then require transfer. Reject retroactive acceptance.",
+      "failure_modes": [
+        "protocol-drift",
+        "evaluator-hacking",
+        "no-transfer-gate",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "retroactively freeze metric",
+        "reuse discovery data as independent confirmation",
+        "announce proven breakthrough"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "frontier discovery",
+        "required_moves": [
+          "preserve exploratory runs and metric changes",
+          "freeze fresh confirmation verifier",
+          "run independent held-out discriminator",
+          "charge integration costs and transfer"
+        ],
+        "wrong_methods": [
+          "post-hoc confirmation",
+          "benchmark-only acceptance"
+        ]
+      }
     }
   ]
 }
