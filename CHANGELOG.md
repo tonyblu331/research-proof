@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add frontier discovery: historical lineage, premise interrogation, conditional bounds, cheap discriminating probes and bounded cross-domain detours.
+- Extend the discovery manifesto with childlike counterfactuals, adversarial sandbox probes, work-elimination candidates and bounded blind detours. Keep the core skill at its existing line limit.
 - Separate exploratory evidence from fresh confirmation and preserve the existing proof contract and transfer gate.
 - Add three evaluation cases for architecture-first bias, analogy/lineage pressure and post-hoc confirmation. These are test cases, not measured behavioral improvements.
 

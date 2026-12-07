@@ -2,7 +2,9 @@
 
 [![Claude Code Marketplace](https://img.shields.io/badge/Claude%20Code-marketplace-5A32A3?logo=anthropic&logoColor=white)](#claude-code-plugin) [![skills.sh](https://skills.sh/b/tonyblu331/research-proof)](https://skills.sh/tonyblu331/research-proof)
 
-Pressure-test research claims with falsifiable evidence plans, adversarial checks, frozen verifiers, evidence certainty checks, and proof ledgers.
+**Discover what could exist. Prove what actually works.**
+
+Investigate possibility spaces, challenge assumptions, discover conditional ceilings, run discriminating experiments, and pressure-test research claims before committing to an expensive architecture.
 
 ## Why this exists
 
@@ -12,11 +14,33 @@ Research Proof forces them to state the claim, freeze the verifier, name rejecti
 
 The mental model behind Research Proof is simple: treat every promising idea as a claim under test. Borrow the habits that strong research teams use across AI, medicine, mathematics, engineering, and design: freeze the verifier, separate evidence from interpretation, search for counterexamples, charge hidden costs, and only upgrade confidence when the claim survives transfer pressure. References shape the method; they are never treated as proof of a user claim.
 
+### The research manifesto
+
+> Read like a historian.
+>
+> Question like a philosopher.
+>
+> Imagine like a child.
+>
+> Formulate like a mathematician.
+>
+> Experiment like a plumber.
+>
+> Break things like a vandal with a lab notebook.
+>
+> Eliminate work like a magician.
+>
+> Occasionally, jump down a completely unrelated pipe like Mario and see where it leads.
+
+The fastest algorithm is sometimes the one you discover you never needed to execute.
+
+Curiosity generates hypotheses. Experiments discriminate between them. Only fresh evidence earns confidence. Don't benchmark your way into the wrong architecture.
+
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
 ## Frontier discovery (unreleased)
 
-Before a costly architecture commitment, reconstruct the history of the problem, interrogate its assumptions, map candidate families and conditional ceilings, and run the smallest discriminating experiments. Use bounded cross-domain detours to uncover alternative mechanisms. Keep exploratory observations separate from fresh, frozen confirmation evidence; a toy result is not production proof. See [Frontier Discovery](skills/research-proof/references/frontier-discovery.md).
+Before a costly architecture commitment, reconstruct the history of the problem, interrogate its assumptions, map candidate families and conditional ceilings, and run the smallest discriminating experiments. Imagine counterfactuals, break candidate assumptions in isolated probes, and test whether work can disappear without violating the original contract. Use bounded cross-domain detours, including occasional blind detours, to uncover alternative mechanisms. Keep exploratory observations separate from fresh, frozen confirmation evidence; a toy result is not production proof. See [Frontier Discovery](skills/research-proof/references/frontier-discovery.md).
 
 ## Release 1.3.0
 
@@ -101,7 +125,7 @@ claude plugin validate .\plugins\research-proof-plugin
 
 ## Use It For
 
-Use Research Proof when a claim is promising but still vague:
+Use Research Proof when a claim is promising but still vague, or when the right question or mechanism has not been discovered yet:
 
 ```text
 Use research-proof to pressure-test this claim: our agent loop can improve a prompt library overnight without human review.
@@ -109,6 +133,7 @@ Use research-proof to pressure-test this claim: our agent loop can improve a pro
 
 Good fits:
 
+- experimental exploration before architecture commitments
 - research roadmaps
 - benchmark reviews
 - proof ladders
