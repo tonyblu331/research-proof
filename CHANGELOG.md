@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add frontier discovery: historical lineage, premise interrogation, conditional bounds, cheap discriminating probes and bounded cross-domain detours.
+- Separate exploratory evidence from fresh confirmation and preserve the existing proof contract and transfer gate.
+- Add three evaluation cases for architecture-first bias, analogy/lineage pressure and post-hoc confirmation. These are test cases, not measured behavioral improvements.
+
 ## 1.3.0 - 2026-06-01
 
 ### Improved
