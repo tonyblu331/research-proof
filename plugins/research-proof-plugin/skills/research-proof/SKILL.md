@@ -20,7 +20,7 @@ Start from a falsifiable proposition, not a favorite mechanism:
 For domain D and baseline B, candidate family C wins only if metric M improves by delta, guardrails G stay within budget, hidden costs H are charged, and transfer test T survives.
 ```
 
-Evidence labels: `PROVEN` only inside an explicit verifier; `SUPPORTED` for scoped evidence; `REJECTED` for failed gates; `OPEN` when untested or under-specified. Before implementation, require `Claim`, `Verifier Boundary`, `Baseline / Candidate Family`, `Enemy Terms`, and `Rejection Gates`; if missing, produce them first and stop planning.
+Evidence labels: `PROVEN` only inside an explicit verifier; `SUPPORTED` for scoped evidence; `REJECTED` for failed gates; `OPEN` when untested or under-specified. Before production implementation (not isolated discovery probes), require `Claim`, `Verifier Boundary`, `Baseline / Candidate Family`, `Enemy Terms`, and `Rejection Gates`; if missing, establish them before production planning; use a scoped probe boundary for exploratory work.
 
 ## Method Selection
 Route by task type, then load the smallest reference that can falsify the claim. Read papers like a historian; question them like a philosopher; formulate ideas like a mathematician; test them like a plumber; occasionally jump down an unrelated pipe like Mario. When no mechanism is established, explore candidate families and conditional ceilings first. Load `references/frontier-discovery.md` for open-ended discovery, frontier/ceiling questions or high-cost pre-architecture decisions. Run small safe discriminating probes when feasible; distinguish NOT RUN from observations, exploration from confirmation, and measured frontiers from proven bounds.
