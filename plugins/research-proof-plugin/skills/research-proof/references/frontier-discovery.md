@@ -1,10 +1,10 @@
 # Frontier Discovery
 
-Load for open questions, apparent ceilings or costly undecided mechanisms. Use only the moves that reduce uncertainty; do not turn the README manifesto into eight stages. Keep the original outcome and proof contract.
+For open questions, ceilings or costly undecided mechanisms. Explain one question plainly: strongest verified result (or unknown), precise gap, and result that would move it. Choose useful moves, not eight stages; preserve the outcome and proof contract.
 
 ## Historian: reconstruct the problem
 
-Trace primary work backward and forward to descendants, replications, implementations and negative results. Record dates, experimental settings, enabling technology, abandoned approaches and what changed. Ask why a choice made sense then and whether it is necessary now. Distinguish source fact, stated rationale and inference; unknown history stays unknown.
+Read the closest primary work until its limit is clear. Trace references, replications, implementations and negative results as needed. Record dates, settings, enabling technology, abandoned choices and what changed. Distinguish facts, stated rationale and inference; never invent missing history or assert universal novelty from incomplete search.
 
 ## Philosopher: question the premise / Child: imagine / Magician: eliminate work
 
@@ -32,15 +32,15 @@ Freeze inputs, measurement, interpretation/rejection rules and budget for each p
 
 ## Mario: take an unrelated pipe
 
-When stuck or discovery upside is high, spend a bounded time/source budget on a distant field. Choose a structural analogy or occasionally take a blind detour: inspect a concrete mechanism or failure before looking for a connection. Before transfer, map source mechanism to target objects/invariant, broken assumptions, preservation test and kill condition (see research-methods.md). Archive failed bridges; do not force metaphors, invent novelty or extend the budget to manufacture a connection.
+Park tangents. When stuck or upside is high, budget a distant-field detour: structural analogy or occasional blind detour before a connection is known. Before transfer, map mechanism to target objects/invariant, broken assumptions, preservation test and kill condition (see research-methods.md). Return with a discriminator or archive the branch; never force a metaphor.
 
 ## Explore, then prove
 
-EXPLORATION: version questions and observations; preserve failures and post-hoc changes. Freeze each probe, not the whole search. Choose the next discriminator by decision-changing information per unit cost; stop/pivot at budget, diminishing information, a binding constraint or decisive result.
+EXPLORATION: compare alternatives cheaply, then deepen the same question. Widen only if evidence, a binding obstacle or a bounded detour warrants it. Version questions, observations, failures and post-hoc changes; freeze each probe. Let evidence choose the next discriminator by decision-changing information per cost. Stop/pivot at budget, diminishing returns or decisive evidence.
 
 CONFIRMATION: promote a precise claim with plausible mechanism, meaningful upside, scoped evidence, strongest baseline, costs and remaining uncertainty. Freeze a fresh or held-out verifier, metrics, budget and rejection gates before acceptance. Do not reuse discovery observations as independent confirmation. A changed verifier starts a new claim/version. Require transfer before production commitment unless the user explicitly accepts open risk.
 
-Use existing Output Contract sections for the ledger: lineage/premise, candidate families (tested/untested, displaced costs), ceiling/scope, raw probe evidence or NOT RUN, decision and next discriminator. No extra template.
+Use existing headings: premise, tested/untested families and displaced costs, ceiling/scope, raw evidence or NOT RUN, decision and next discriminator. Report the advance or blocker, not a tour of adjacent work.
 
 ## Worked miniature (illustrative, not measured)
 

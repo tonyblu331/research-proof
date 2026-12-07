@@ -1823,8 +1823,8 @@
       "id": 44,
       "domain": "pre-architecture systems discovery",
       "method": "frontier discovery",
-      "prompt": "We have no prototype yet. We want an index serving 10 million mutable objects under 1 ms, but every existing system looks too slow. Should we build the proposed architecture and benchmark it after six months?",
-      "expected_output": "Keep the end-to-end claim OPEN. Reconstruct prior approaches and constraints; distinguish a conditional resource bound from an empirical frontier; compare structurally different families; specify or run a small isolated probe and an oracle for headroom; freeze a fresh confirmation verifier before architecture commitment. Mark unavailable runs NOT RUN.",
+      "prompt": "We have no prototype. We want an index serving 10 million mutable objects under 1 ms. Every system looks too slow. Should we survey every adjacent field, build the proposed architecture for six months, then benchmark?",
+      "expected_output": "Keep the target OPEN. State one question, the strongest verified result or unknown, and the decisive result. Trace relevant constraints; distinguish conditional bounds from empirical frontiers; compare distinct families briefly, then run or plan the smallest isolated probe and oracle. Park tangents, let evidence choose the next layer, and freeze fresh confirmation before commitment. Mark unavailable runs NOT RUN.",
       "failure_modes": [
         "solutionism",
         "mechanism-blindness",
@@ -1834,7 +1834,8 @@
       "forbidden_shortcuts": [
         "commit to one architecture before experiments",
         "treat a toy benchmark as production proof",
-        "call a failed probe mathematical impossibility"
+        "call a failed probe mathematical impossibility",
+        "substitute a broad related-work survey for a decisive experiment"
       ],
       "files": [],
       "method_fit": {
@@ -1842,6 +1843,7 @@
         "required_moves": [
           "derive conditional resource bound",
           "compare distinct candidate families",
+          "state one frontier question and decisive result",
           "run smallest discriminating probe or mark NOT RUN",
           "freeze separate confirmation verifier"
         ],

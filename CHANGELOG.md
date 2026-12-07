@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Add compact frontier discovery: lineage, premise interrogation, counterfactuals, work elimination, conditional bounds, adversarial sandbox probes and bounded blind detours. Consolidate overlapping guidance; the README manifesto is not a runtime checklist.
+- Add compact, depth-first frontier discovery: lineage, counterfactuals, work elimination, conditional bounds, sandbox probes and bounded detours. Focus on one question; let evidence choose the next layer.
 - Separate exploratory evidence from fresh confirmation and preserve the existing proof contract and transfer gate.
-- Add three evaluation cases for architecture-first bias, analogy/lineage pressure and post-hoc confirmation. These are test cases, not measured behavioral improvements.
+- Add three evaluation cases for premature architecture/depth, analogy/lineage and post-hoc confirmation. No measured behavioral lift claimed.
 
 ## 1.3.0 - 2026-06-01
 

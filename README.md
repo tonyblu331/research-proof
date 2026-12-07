@@ -10,7 +10,7 @@ Investigate possibility spaces, challenge assumptions, discover conditional ceil
 
 Agents are too eager to implement. We shouldn't only benchmark what we have built. We should experimentally investigate what could exist.
 
-Explore before committing. Then freeze the verifier, seek counterexamples, charge hidden costs, and upgrade confidence only when evidence survives transfer. References shape the method; they never prove a user claim.
+Explore mechanisms, then go deep on one question. Freeze the verifier, seek counterexamples, charge hidden costs, and require transfer. References guide the method, not the verdict.
 
 ### The research manifesto
 
@@ -38,7 +38,7 @@ Don't benchmark your way into the wrong architecture.
 
 ## Frontier discovery (unreleased)
 
-The manifesto is operational, not eight mandatory steps. [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) turns uncertain questions into alternative mechanisms, conditional bounds, cheap probes and fresh confirmation. Load it only when discovery matters.
+[Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
 
 ## Release 1.3.0
 
