@@ -18,7 +18,7 @@ Do not mark `PROVEN` unless the verifier is appropriate for the domain and scope
 
 ## Cross-Domain Transfer Search
 
-Use when a distant field may unlock a problem. Require target objects/operations/invariants/failure examples, three source fields, a bridge table, preservation checks, and a smallest transferred construction or counterexample. Reject name-dropping a field without a bridge or importing assumptions that fail in the target.
+Use when a distant field may unlock a problem. For broad searches, compare multiple source fields; for a cheap detour, one is enough. A blind detour may precede analogy (see frontier-discovery.md). Before transfer, map source and target objects/operations/invariants, broken assumptions, preservation checks, kill condition, and smallest construction or counterexample. Use a bridge table only when useful. Reject metaphor as proof or importing assumptions that fail in the target.
 
 ## Divergent Researcher Pool
 

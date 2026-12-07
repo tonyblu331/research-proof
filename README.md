@@ -8,11 +8,9 @@ Investigate possibility spaces, challenge assumptions, discover conditional ceil
 
 ## Why this exists
 
-Agents are too eager to implement. They also tend to benchmark the thing already built instead of investigating the things that could exist.
+Agents are too eager to implement. We shouldn't only benchmark what we have built. We should experimentally investigate what could exist.
 
-Research Proof forces them to state the claim, freeze the verifier, name rejection gates, charge hidden costs, and update a proof ledger before moving forward.
-
-The mental model behind Research Proof is simple: treat every promising idea as a claim under test. Borrow the habits that strong research teams use across AI, medicine, mathematics, engineering, and design: freeze the verifier, separate evidence from interpretation, search for counterexamples, charge hidden costs, and only upgrade confidence when the claim survives transfer pressure. References shape the method; they are never treated as proof of a user claim.
+Explore before committing. Then freeze the verifier, seek counterexamples, charge hidden costs, and upgrade confidence only when evidence survives transfer. References shape the method; they never prove a user claim.
 
 ### The research manifesto
 
@@ -34,13 +32,13 @@ The mental model behind Research Proof is simple: treat every promising idea as 
 
 The fastest algorithm is sometimes the one you discover you never needed to execute.
 
-Curiosity generates hypotheses. Experiments discriminate between them. Only fresh evidence earns confidence. Don't benchmark your way into the wrong architecture.
+Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
 ## Frontier discovery (unreleased)
 
-Before a costly architecture commitment, reconstruct the history of the problem, interrogate its assumptions, map candidate families and conditional ceilings, and run the smallest discriminating experiments. Imagine counterfactuals, break candidate assumptions in isolated probes, and test whether work can disappear without violating the original contract. Use bounded cross-domain detours, including occasional blind detours, to uncover alternative mechanisms. Keep exploratory observations separate from fresh, frozen confirmation evidence; a toy result is not production proof. See [Frontier Discovery](skills/research-proof/references/frontier-discovery.md).
+The manifesto is operational, not eight mandatory steps. [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) turns uncertain questions into alternative mechanisms, conditional bounds, cheap probes and fresh confirmation. Load it only when discovery matters.
 
 ## Release 1.3.0
 
