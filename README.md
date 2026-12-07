@@ -6,13 +6,17 @@ Pressure-test research claims with falsifiable evidence plans, adversarial check
 
 ## Why this exists
 
-Agents are too eager to implement.
+Agents are too eager to implement. They also tend to benchmark the thing already built instead of investigating the things that could exist.
 
 Research Proof forces them to state the claim, freeze the verifier, name rejection gates, charge hidden costs, and update a proof ledger before moving forward.
 
 The mental model behind Research Proof is simple: treat every promising idea as a claim under test. Borrow the habits that strong research teams use across AI, medicine, mathematics, engineering, and design: freeze the verifier, separate evidence from interpretation, search for counterexamples, charge hidden costs, and only upgrade confidence when the claim survives transfer pressure. References shape the method; they are never treated as proof of a user claim.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
+
+## Frontier discovery (unreleased)
+
+Before a costly architecture commitment, reconstruct the history of the problem, interrogate its assumptions, map candidate families and conditional ceilings, and run the smallest discriminating experiments. Use bounded cross-domain detours to uncover alternative mechanisms. Keep exploratory observations separate from fresh, frozen confirmation evidence; a toy result is not production proof. See [Frontier Discovery](skills/research-proof/references/frontier-discovery.md).
 
 ## Release 1.3.0
 
