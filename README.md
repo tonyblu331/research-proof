@@ -36,9 +36,15 @@ Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
-## Research Proof 1.4.0
+## Research Proof 1.5.0-rc.1
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
+
+### Would the same problem still pass?
+
+A scheduler runs six times faster on random inputs. Rename every job and shuffle the dependency list. The schedules may differ, but each must obey the dependencies and attain the same optimal cost. Check the answers against an independent solver on small cases. Measure runtime separately. A timeout can invalidate the speed claim even when every completed answer is correct.
+
+For a short review, ask for a go/no-go decision and the single most informative test. For detailed work, ask for a full proof report.
 
 ### Where does it break?
 
@@ -57,6 +63,18 @@ Method sources include [Anthropic on agent evals](https://www.anthropic.com/rese
 ### Run a fair comparison
 
 Freeze a separate plan such as `[{"task":"a","level":8}]` and run `node tools/characterize.mjs --roster plan.json < results.json`. Without that file the report marks roster coverage unchecked.
+
+To compare equivalent inputs, include a named `variant` on every row and in a separate roster. Each task at each level needs at least two forms. Use the same submitted implementation at the same attempt index across forms. Score each form against the declared invariant and budget before aggregation.
+
+```sh
+echo '[{"task":"schedule","level":8,"variant":"base"},{"task":"schedule","level":8,"variant":"renamed"}]' > plan.json
+echo '{"k":2,"rows":[
+  {"task":"schedule","level":8,"variant":"base","baseline":[true,false],"candidate":[true,false]},
+  {"task":"schedule","level":8,"variant":"renamed","baseline":[false,true],"candidate":[true,false]}
+]}' | node tools/characterize.mjs --roster plan.json
+```
+
+This counts one task. The baseline solves each form on a different attempt, so it has zero joint successes. The candidate solves both on attempt one. Keep ungrouped rows for unrelated tasks. The tool checks roster coverage and aggregates booleans. It cannot establish semantic equivalence or verify that attempts were aligned.
 
 Generate separate packs for independent sessions. Attach the listed public fixtures to both arms. Keep evaluator files private. See the [behavioral protocol](skills/research-proof/references/behavioral-run-protocol.md) for full installation comparisons.
 

@@ -34,3 +34,30 @@ test("distinguish checked and unchecked rosters", () => {
   assert.equal(characterize(suite,[pair]).rosterChecked,true);
   assert.equal(characterize(suite).rosterChecked,false);
 });
+
+const original = {...pair, variant:"original"};
+const reordered = {...pair, variant:"reordered", baseline:[false,true]};
+const variants = [original,reordered];
+const plan = variants.map(({task,level,variant}) => ({task,level,variant}));
+test("paired variants count once and require joint success at the same attempt", () => {
+  const input = {k:2,rows:variants};
+  const report = characterize(input,plan);
+  assert.equal(report.variantRows,2);
+  const [level] = report.levels;
+  assert.equal(level.tasks,1);
+  assert.deepEqual(level.any,{baseline:0,candidate:1,gains:1,losses:0});
+  assert.equal(level.all.candidate,0);
+  assert.deepEqual(characterize({...input,rows:[...variants].reverse()},plan),report);
+  assert.deepEqual(original.baseline,[true,false]);
+});
+test("reject unplanned or incomplete variants", () => {
+  assert.throws(() => characterize({k:2,rows:variants}), /independent roster/);
+  assert.throws(() => characterize({k:2,rows:[original]},plan), /Missing/);
+  assert.throws(() => characterize({k:2,rows:[original]},[original]), /at least two/);
+  assert.throws(() => characterize({k:2,rows:[original,pair]},plan), /variant/);
+  assert.throws(() => characterize({k:2,rows:[original,original]},plan), /Duplicate pair/);
+});
+test("a transformed failure is a loss despite a perfect original", () => {
+  const rows = variants.map((row,i) => ({...row,baseline:[true],candidate:[i===0]}));
+  assert.equal(characterize({k:1,rows},plan).levels[0].all.losses,1);
+});

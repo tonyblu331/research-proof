@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0-rc.1
+
+- For fragile performance claims, test a change that preserves the expected result. Check output quality and resource use separately. Keep exploratory stress tests distinct from fresh confirmation.
+- Count equivalent variants once per task and difficulty. Supply a roster with matching variant names. An attempt passes only if that same attempt passes all forms. Existing ungrouped input stays compatible.
+- Aim for 45 words for quick decisions while retaining the evidence, caveat and next check. Full reports keep their existing structure.
+- In a small targeted comparison, two masked reviewers agreed on all 30 answers across five questions repeated three times. The candidate met the selected criteria in 14/15 answers versus 11/15 for 1.4. Median length was 40 versus 53 words. Two gains came from a rubric explicitly rewarding the new perturbation method. Other valid stress tests could miss that criterion. General improvement remains unverified.
+
 ## 1.4.0 - 2026-12-11
 
 ### Find where a result breaks

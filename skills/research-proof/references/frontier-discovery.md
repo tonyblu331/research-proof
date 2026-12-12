@@ -42,9 +42,16 @@ CONFIRMATION: promote a precise claim with plausible mechanism, meaningful upsid
 
 Use existing headings: premise, tested/untested families and displaced costs, ceiling/scope, raw evidence or NOT RUN, decision and next discriminator. Report the advance or blocker, not a tour of adjacent work.
 
-## Worked miniature (illustrative, not measured)
+## Test the same problem twice
 
-If a renderer must transfer S bytes over a link sustaining at most B bytes/s, transfer requires at least S/B seconds; that does not prove the whole renderer is bandwidth-bound. Compare full transfer, sparse updates, persistent state and recomputation. Freeze quality/frame-budget gates, replay sparse and dense traces, measure bytes/time/error, and charge dirty-set detection. Dense updates are the negative control; stale-state counterexamples test invalidation. Borrow dependency tracking from build systems if its invariant survives. Keep the end-to-end claim OPEN until fresh integration/transfer evidence. No run is asserted.
+Before inspecting scores, specify a transformation, the relation the outputs must satisfy, and an independent cost limit. Change one factor per pair. Map transformed outputs back before comparison.
+
+- Reorder independent inputs or rename identifiers. Check equivalent outcomes. Preserve causal order and tie rules.
+- For multiple optima compare feasibility and objective value. For numerical or stochastic outputs freeze a tolerance or distributional test and its uncertainty budget first.
+- Check a small instance against an independent oracle. Two equally wrong answers can agree. Include a deliberately broken result to confirm the judge can fail.
+- Predict how work grows. Construct a hostile shape at fixed size, then scale it. Alternate run order, reset state and record both time and a cause-specific counter such as queue visits. Separate incorrect answers, valid timeouts and invalid measurements.
+
+If the suite saturates, keep its scores. Label harder probes exploratory. Minimize a failing pair, contrast two mechanisms with different scaling predictions and check the proposed fix on fresh inputs. Treat each underlying problem as one unit however many variants you generated. Stop when the decision is settled or the budget expires.
 
 ## Characterize and move a limit
 
