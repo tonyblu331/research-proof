@@ -22,3 +22,15 @@ test("reject empty suite", () => assert.throws(() => run(), /nonempty/));
 for (const candidate of [[true], [true,null], ["false",true], undefined])
   test("reject invalid candidate " + JSON.stringify(candidate), () =>
     assert.throws(() => run({...pair,candidate}), /boolean/));
+
+const suite = { k: 2, rows: [pair] };
+test("reject silently dropped task", () =>
+  assert.throws(() => characterize(suite, [pair, {...pair,task:"b"}]), /Missing/));
+test("reject substituted level", () =>
+  assert.throws(() => characterize(suite, [{...pair,level:16}]), /Unexpected/));
+test("reject duplicate plan", () =>
+  assert.throws(() => characterize(suite, [pair,pair]), /Duplicate roster/));
+test("distinguish checked and unchecked rosters", () => {
+  assert.equal(characterize(suite,[pair]).rosterChecked,true);
+  assert.equal(characterize(suite).rosterChecked,false);
+});

@@ -19,8 +19,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Test paired characterization
-        run: node --test tools/characterize.test.mjs
+      - name: Test paired characterization and pack isolation
+        run: node --test tools/*.test.mjs
 
       - name: Run structural validation
         run: node tools/validate-research-skill.mjs
@@ -39,3 +39,26 @@ jobs:
 
       - name: Rate capability gates
         run: node tools/rate-research-skill.mjs --out research-proof-workspace/capability-gates.md
+
+  publish:
+    needs: validate
+    if: github.event_name == 'push' && github.repository == 'tonyblu331/research-proof' && github.event.head_commit.message == 'Release Research Proof v1.4.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package skill and plugin
+        run: |
+          git archive --format=zip -o research-proof-1.4.0.zip HEAD:skills research-proof
+          git archive --format=zip -o research-proof-plugin-1.4.0.zip HEAD:plugins/research-proof-plugin
+          sha256sum research-proof*.zip > SHA256SUMS
+          sed -n '/^## 1.4.0 /,/^## 1.3.0 /p' CHANGELOG.md | sed '1d;$d' > notes.md
+          test -s notes.md
+      - name: Publish validated revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.4.0 --target "$GITHUB_SHA" --title "Research Proof 1.4.0" --notes-file notes.md research-proof*.zip SHA256SUMS

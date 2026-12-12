@@ -560,6 +560,12 @@ async function main() {
   await checkEvalSchema(failures);
   await checkSkillCreatorExport(failures);
   await checkPluginDrift(failures);
+  const manifest = JSON.parse(await readFile(join(pluginSkillRoot, "../../.claude-plugin/plugin.json"), "utf8"));
+  const skill = await readSkillText("SKILL.md", failures);
+  const version = skill.match(/^  version: (\d+\.\d+\.\d+)$/m)?.[1];
+  if (!version || version !== manifest.version) failures.push("Skill and plugin versions differ");
+  for (const path of ["skills.sh.json", ".claude-plugin/marketplace.json"])
+    JSON.parse(await readFile(join(root, path), "utf8"));
 
   if (failures.length) {
     console.error("Research Proof validation failed:");

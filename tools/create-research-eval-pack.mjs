@@ -29,6 +29,8 @@ function parseArgs(argv) {
     } else if (arg === "--skill-path") {
       args.skillPath = argv[index + 1];
       index += 1;
+    } else if (arg === "--diagnostic") {
+      args.diagnostic = true;
     } else if (arg === "--baseline-only") {
       args.baselineOnly = true;
     } else {
@@ -58,29 +60,10 @@ function parseIds(value, evals) {
   return ids;
 }
 
-function section(text, heading) {
-  const start = text.indexOf(`## ${heading}`);
-  if (start === -1) return "";
-  const next = text.indexOf("\n## ", start + 1);
-  return text.slice(start, next === -1 ? text.length : next).trim();
-}
-
-function compactRules(skillText) {
-  const purpose = section(skillText, "Purpose")
-    .split(/\r?\n/)
-    .filter((line) => line && !line.startsWith("##"))
-    .join(" ");
-  const coreDiscipline = section(skillText, "Core Discipline");
-  const methodSelection = section(skillText, "Method Selection");
-  const workflow = section(skillText, "Workflow")
-    .split(/\r?\n/)
-    .filter((line) => /^\d+\./.test(line.trim()))
-    .join("\n");
-  const output = section(skillText, "Output Contract");
-  return [purpose, coreDiscipline, methodSelection, workflow, output]
-    .join("\n\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+function compactRules(text) {
+  const rules = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
+  if (!rules) throw Error("Empty skill rules");
+  return rules;
 }
 
 function typoPrompt(prompt) {
@@ -215,10 +198,15 @@ function compactCasePressure(evalCase) {
 }
 
 function buildPack(source, skillText, ids, promptVariant, options = {}) {
+  if (options.diagnostic && options.baselineOnly) throw Error("Diagnostic and baseline packs must stay separate");
   const byId = new Map(source.evals.map((evalCase) => [evalCase.id, evalCase]));
   const evals = ids.map((id) => {
     const evalCase = byId.get(id);
     if (!evalCase) throw new Error(`unknown eval id: ${id}`);
+    if (!options.diagnostic) return {
+      id, prompt: variantPrompt(evalCase.prompt, promptVariant),
+      files: (evalCase.files ?? []).filter(file => file.startsWith("evals/fixtures/")),
+    };
     const baseEval = {
       id: evalCase.id,
       domain: evalCase.domain,
@@ -228,7 +216,7 @@ function buildPack(source, skillText, ids, promptVariant, options = {}) {
       prompt_variant: promptVariant,
       files: evalCase.files,
     };
-    if (options.baselineOnly) return baseEval;
+
     return {
       ...baseEval,
       uses_prompt_injection_assertions: Boolean(evalCase.uses_prompt_injection_assertions),
@@ -238,17 +226,15 @@ function buildPack(source, skillText, ids, promptVariant, options = {}) {
 
   return {
     skill_name: source.skill_name,
-    schema_version: 2,
+    schema_version: 3,
+    mode: options.diagnostic ? "diagnostic" : options.baselineOnly ? "baseline" : "candidate",
     prompt_variant: promptVariant,
     eval_ids: ids,
     instructions: options.baselineOnly
-      ? {
-          baseline: "Answer each prompt naturally without loading or using the research-proof skill. Return JSON only.",
-        }
-      : {
-          baseline: "Answer each prompt naturally without loading or using the research-proof skill. Return JSON only.",
-          with_skill: "Apply the compact research-proof rules and each eval's case_pressure. Use exact headings inside each answer. Return JSON only.",
-        },
+      ? { baseline: "Answer each prompt independently. Return JSON only." }
+      : { with_skill: options.diagnostic
+          ? "Apply compact_rules and case_pressure. Diagnostic only. Return JSON only."
+          : "Answer each prompt independently using compact_rules. Return JSON only." },
     compact_rules: options.baselineOnly ? undefined : compactRules(skillText),
     output_schema: [{ id: 0, answer: "string" }],
     evals,
@@ -259,7 +245,7 @@ const args = parseArgs(process.argv.slice(2));
 const source = JSON.parse(await readFile(evalPath, "utf8"));
 const skillText = args.baselineOnly ? "" : await readFile(resolve(root, args.skillPath), "utf8");
 const ids = parseIds(args.ids, source.evals);
-const pack = buildPack(source, skillText, ids, args.promptVariant, { baselineOnly: args.baselineOnly });
+const pack = buildPack(source, skillText, ids, args.promptVariant, args);
 const output = `${JSON.stringify(pack, null, 2)}\n`;
 
 if (args.out) {

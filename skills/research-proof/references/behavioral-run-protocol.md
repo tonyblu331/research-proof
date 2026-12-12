@@ -39,3 +39,11 @@ Keep `benchmark.json` and `benchmark.md` with iteration artifacts.
 ## Reliability Rule
 
 One run validates harness shape. Use `N=3` or more for noisy/open-ended cases; `pass_all_3` beats mean pass rate.
+
+## Blind comparisons
+
+Generate the default candidate pack and a separate `--baseline-only` pack using the same IDs and variant. For an old skill use `--skill-path` pointing to that version. Send only the current prompt and public task inputs to each clean session, plus the matching rules for skill arms. For full installs isolate the corresponding references. Keep graders, other answers and eval files out of reach. Record whether rules or full installs were used. Public tasks are regression checks. Reserve unseen tasks for confirmation.
+
+Freeze the task roster and budget first. Randomize arm order. Log every attempt, including timeouts. Repeat both sides of infrastructure-invalid pairs under a predeclared rule. Blind reviewers to arm identity and score factual decisions separately from heading compliance. Compare by task family, then inspect gains and regressions. Check production-like phrasing and actual state changes. Report any human intervention.
+
+Use `--diagnostic` only for debugging. It exposes the clean prompt and grading hints. Keep these results separate from blind comparisons.

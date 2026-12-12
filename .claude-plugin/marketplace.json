@@ -4,13 +4,13 @@
     "name": "Tony Blanco"
   },
   "metadata": {
-    "description": "Claude Code plugins for falsifiable research planning, AI-lab workflow patterns, medical evidence certainty, proof ladders, and proof ledgers."
+    "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence."
   },
   "plugins": [
     {
       "name": "research-proof-plugin",
       "source": "./plugins/research-proof-plugin",
-      "description": "Pressure-test research claims with falsifiable verifier plans, AI-lab workflow patterns, medical evidence certainty, proof ladders, and proof ledgers.",
+      "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence.",
       "author": {
         "name": "Tony Blanco"
       },

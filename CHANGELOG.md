@@ -1,12 +1,22 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 - 2026-12-11
 
-- Shorten core instructions, characterize failure regions and compare paired first, any and all successes with tools/characterize.mjs.
+### Find where a result breaks
 
-- Add compact, depth-first frontier discovery: lineage, counterfactuals, work elimination, conditional bounds, sandbox probes and bounded detours. Focus on one question; let evidence choose the next layer.
-- Separate exploratory evidence from fresh confirmation and preserve the existing proof contract and transfer gate.
-- Add three evaluation cases for premature architecture/depth, analogy/lineage and post-hoc confirmation. No measured behavioral lift claimed.
+- Vary one constraint, reduce a failure to a small example and test a different mechanism. Check for recovery beyond the first miss. Reserve unseen tasks for confirmation.
+- Compare first, any and all attempts by difficulty with `tools/characterize.mjs`. Pass `--roster plan.json` to reject missing, duplicated or substituted pairs.
+- Keep the decision visible in short answers. Core instructions shrink from 8,092 to 4,119 bytes compared with 1.3.0. Detailed protocols load on demand.
+
+### Migration for evaluation runners
+
+External packs now use schema 3. Generate separate candidate and `--baseline-only` packs. Rows contain only ID, prompt and public fixture paths. Use `--diagnostic` for grading hints and original prompts. Historical guided scores cannot establish blind performance. The source eval registry remains schema 2.
+
+### Verification and packages
+
+The 47 deterministic cases check the harness. The 17 tooling tests cover export isolation, retries and roster integrity. One paired Spanish booking scenario caught duplicate side effects in both versions. Behavioral lift remains unmeasured.
+
+Use the standalone skill or Claude Code plugin, both at 1.4.0. Verify the downloaded archives with `sha256sum -c SHA256SUMS` from the same folder.
 
 ## 1.3.0 - 2026-06-01
 

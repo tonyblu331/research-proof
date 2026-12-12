@@ -36,7 +36,7 @@ Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
-## Frontier discovery (unreleased)
+## Research Proof 1.4.0
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
 
@@ -50,25 +50,22 @@ For a paired sweep, run the following synthetic example from the repository root
 echo '{"k":2,"rows":[{"task":"a","level":8,"baseline":[true,false],"candidate":[false,true]}]}' | node tools/characterize.mjs
 ```
 
-Each row pairs the same task at the same difficulty. Supply exactly k ordered, independently reset attempts per arm. Here both systems succeed once, the candidate loses on the first attempt and neither succeeds consistently. The tool counts tasks passing first, any and all attempts, with paired gains and losses per level. It makes no significance or threshold claim. Check the planned task roster, judge validity, costs and independence separately. Count valid task timeouts as failures. Repair invalid infrastructure runs before scoring and retain the incident log.
+Each row pairs the same task at the same difficulty. Supply exactly k ordered, independently reset attempts per arm. Here both systems succeed once, the candidate loses on the first attempt and neither succeeds consistently. The tool counts tasks passing first, any and all attempts, with paired gains and losses per level. It makes no significance or threshold claim. Check judge validity, costs and independence separately. Count valid task timeouts as failures. Repair invalid infrastructure runs before scoring and retain the incident log.
 
 Method sources include [Anthropic on agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [METR on reliability curves](https://metr.org/time-horizons/), [OpenAI on coding evaluation noise](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) and [DeepMind on evaluator-guided search](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). These inform the protocol. Its behavioral lift remains unmeasured.
 
-## Release 1.3.0
+### Run a fair comparison
 
-This release keeps the skill compact while making the proof path easier to follow.
+Freeze a separate plan such as `[{"task":"a","level":8}]` and run `node tools/characterize.mjs --roster plan.json < results.json`. Without that file the report marks roster coverage unchecked.
 
-Highlights:
+Generate separate packs for independent sessions. Attach the listed public fixtures to both arms. Keep evaluator files private. See the [behavioral protocol](skills/research-proof/references/behavioral-run-protocol.md) for full installation comparisons.
 
-- Makes the selected proof method and next method-specific moves explicit.
-- Keeps compact and schema-style answers from dropping raw evidence or rejected shortcuts.
-- Adds practical eval-harness guidance for reusable helpers instead of one-off scripts.
-- Keeps status language tied to the evidence in the answer.
-- Updates the Claude Code plugin to `1.3.0`.
+```sh
+node tools/create-research-eval-pack.mjs --baseline-only > baseline.json
+node tools/create-research-eval-pack.mjs > candidate.json
+```
 
-The references are intentionally plain: proof ladders, causal attribution, live-source review, clinical evidence review, design research, cross-domain transfer, and eval harness structure.
-
-See [`CHANGELOG.md`](CHANGELOG.md) for release notes.
+**Migration.** External packs use schema 3. Use `--diagnostic` for guided debugging. Historical guided scores do not establish blind performance. See the [release notes](CHANGELOG.md).
 
 ## Install
 
@@ -255,8 +252,11 @@ The evaluator, held-out tasks, scoring rubric, and regression set are frozen bef
 Rejection Gates
 Reject if the candidate changes the evaluator, fails regression, exceeds token budget, improves only visible tasks, or requires manual cleanup.
 
-Proof Ledger Decision
+Verdict
 OPEN until it wins the frozen harness and survives transfer.
+
+Proof Ledger Decision
+CONTINUE with a controlled comparison.
 
 Next Pressure
 Run a transfer test on a new prompt family with the same scoring rules.
