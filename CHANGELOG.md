@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shorten core instructions, characterize failure regions and compare paired first, any and all successes with tools/characterize.mjs.
+
 - Add compact, depth-first frontier discovery: lineage, counterfactuals, work elimination, conditional bounds, sandbox probes and bounded detours. Focus on one question; let evidence choose the next layer.
 - Separate exploratory evidence from fresh confirmation and preserve the existing proof contract and transfer gate.
 - Add three evaluation cases for premature architecture/depth, analogy/lineage and post-hoc confirmation. No measured behavioral lift claimed.

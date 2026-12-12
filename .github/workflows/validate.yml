@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Test paired characterization
+        run: node --test tools/characterize.test.mjs
+
       - name: Run structural validation
         run: node tools/validate-research-skill.mjs
 

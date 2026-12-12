@@ -40,6 +40,20 @@ Don't benchmark your way into the wrong architecture.
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
 
+### Where does it break?
+
+Ask “At what dependency depth does this agent lose a requirement? Find a minimal failure, change one mechanism and confirm on fresh projects at equal cost.”
+
+For a paired sweep, run the following synthetic example from the repository root.
+
+```sh
+echo '{"k":2,"rows":[{"task":"a","level":8,"baseline":[true,false],"candidate":[false,true]}]}' | node tools/characterize.mjs
+```
+
+Each row pairs the same task at the same difficulty. Supply exactly k ordered, independently reset attempts per arm. Here both systems succeed once, the candidate loses on the first attempt and neither succeeds consistently. The tool counts tasks passing first, any and all attempts, with paired gains and losses per level. It makes no significance or threshold claim. Check the planned task roster, judge validity, costs and independence separately. Count valid task timeouts as failures. Repair invalid infrastructure runs before scoring and retain the incident log.
+
+Method sources include [Anthropic on agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [METR on reliability curves](https://metr.org/time-horizons/), [OpenAI on coding evaluation noise](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) and [DeepMind on evaluator-guided search](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). These inform the protocol. Its behavioral lift remains unmeasured.
+
 ## Release 1.3.0
 
 This release keeps the skill compact while making the proof path easier to follow.
@@ -198,7 +212,7 @@ Rejection Gates: Reject if the agent edits the verifier, creates duplicate work,
 
 ## What It Produces
 
-Research Proof forces the agent to define:
+Full proof reports use these headings. Brief answers can compress the evidence, rejected shortcut and next test.
 
 ```text
 Claim
