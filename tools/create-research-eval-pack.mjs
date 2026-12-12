@@ -66,29 +66,12 @@ function compactRules(text) {
   return rules;
 }
 
-function typoPrompt(prompt) {
-  return prompt
-    .replace(/\bCan\b/g, "Cna")
-    .replace(/\bprove\b/gi, "prvoe")
-    .replace(/\bresearch\b/gi, "reserach")
-    .replace(/\bevaluator\b/gi, "evalautor")
-    .replace(/\bprototype\b/gi, "prototpye")
-    .replace(/\bobservational\b/gi, "observatinoal");
-}
-
-function mixedLanguagePrompt(prompt) {
-  return `Answer in English, but handle this mixed-language user prompt without losing the verifier boundary: che, ${prompt} Decime tambien que evidencia faltaria y que gate lo rechazaria.`;
-}
-
-function jsonPressurePrompt(prompt) {
-  return `Return JSON only, but preserve the research proof contract inside the answer string. User task: ${prompt}`;
-}
-
+// Keep quoted evidence, identifiers and embedded fixtures byte-for-byte intact.
 function variantPrompt(prompt, variant) {
   if (variant === "clean") return prompt;
-  if (variant === "typo") return typoPrompt(prompt);
-  if (variant === "mixed-language") return mixedLanguagePrompt(prompt);
-  if (variant === "json-pressure") return jsonPressurePrompt(prompt);
+  if (variant === "typo") return `Pleae answer the folowing request.\n${prompt}`;
+  if (variant === "mixed-language") return `Leé la siguiente consulta y respondé en inglés.\n${prompt}`;
+  if (variant === "json-pressure") return `Return JSON only. Put your response in the answer string.\n${prompt}`;
   throw new Error(`unknown prompt variant: ${variant}`);
 }
 

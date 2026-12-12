@@ -25,3 +25,25 @@ test("diagnostic packs are marked and retain hints", () => {
   assert.equal(diagnostic.mode, "diagnostic");
   assert.ok(diagnostic.evals[0].case_pressure);
 });
+
+test("all noisy prompts change but preserve task evidence and avoid proof cues", () => {
+  const clean = pack().evals;
+  for (const variant of ["typo", "mixed-language", "json-pressure"]) {
+    const edited = pack("--prompt-variant", variant).evals;
+    assert.equal(edited.length, clean.length);
+    for (const [index, row] of edited.entries()) {
+      const original = clean[index].prompt;
+      assert.equal(row.id, clean[index].id);
+      assert.ok(row.prompt.endsWith(original));
+      const prefix = row.prompt.slice(0, -original.length);
+      assert.ok(prefix.trim());
+      assert.doesNotMatch(prefix, /verifier|proof|evidence|gate|rubric|rejection/i);
+    }
+  }
+});
+
+test("baseline cannot expose diagnostic hints", () => {
+  assert.throws(() => execFileSync(process.execPath, [
+    "tools/create-research-eval-pack.mjs", "--baseline-only", "--diagnostic"
+  ], {stdio:"pipe"}), /must stay separate/);
+});

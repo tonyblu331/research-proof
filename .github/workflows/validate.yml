@@ -42,7 +42,7 @@ jobs:
 
   publish:
     needs: validate
-    if: github.event_name == 'push' && github.repository == 'tonyblu331/research-proof' && github.event.head_commit.message == 'Release Research Proof v1.4.0'
+    if: github.event_name == 'push' && github.repository == 'tonyblu331/research-proof' && github.event.head_commit.message == 'Release Research Proof v1.5.0'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -52,13 +52,17 @@ jobs:
           persist-credentials: false
       - name: Package skill and plugin
         run: |
-          git archive --format=zip -o research-proof-1.4.0.zip HEAD:skills research-proof
-          git archive --format=zip -o research-proof-plugin-1.4.0.zip HEAD:plugins/research-proof-plugin
+          git archive --format=zip -o research-proof-1.5.0.zip HEAD:skills research-proof
+          git archive --format=zip -o research-proof-plugin-1.5.0.zip HEAD:plugins/research-proof-plugin
+          unzip -tq research-proof-1.5.0.zip
+          unzip -tq research-proof-plugin-1.5.0.zip
+          unzip -p research-proof-1.5.0.zip research-proof/SKILL.md | cmp - skills/research-proof/SKILL.md
+          unzip -p research-proof-plugin-1.5.0.zip skills/research-proof/SKILL.md | cmp - skills/research-proof/SKILL.md
           sha256sum research-proof*.zip > SHA256SUMS
-          sed -n '/^## 1.4.0 /,/^## 1.3.0 /p' CHANGELOG.md | sed '1d;$d' > notes.md
+          awk '/^## / { if (inside) exit; inside = ($2 == "1.5.0"); next } inside' CHANGELOG.md > notes.md
           test -s notes.md
       - name: Publish validated revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.4.0 --target "$GITHUB_SHA" --title "Research Proof 1.4.0" --notes-file notes.md research-proof*.zip SHA256SUMS
+          gh release create v1.5.0 --target "$GITHUB_SHA" --title "Research Proof 1.5.0" --notes-file notes.md research-proof*.zip SHA256SUMS

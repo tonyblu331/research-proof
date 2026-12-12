@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills, Claude Code, Codex and skills.sh
 metadata:
   author: Tony Blanco
-  version: 1.5.0-rc.1
+  version: 1.5.0
 ---
 
 ## Core Discipline
@@ -29,7 +29,7 @@ Load selectively.
 
 ## Output Contract
 
-Follow the requested format. For a quick decision aim for 45 words. Give the verdict, one raw evidence fact or NOT RUN, an explicit rejected shortcut and the next decisive test. Expand for essential caveats or requested depth. Reserve these headings for full reports and backtests.
+Follow the requested format. For quick decisions aim for 35 words. Keep the verdict, one raw evidence fact or NOT RUN, an explicit rejected shortcut and the next test. Preserve essential caveats. Cross-check reported numbers against the calculation. Reserve these headings for full reports and backtests.
 
 - Claim — scoped win condition and constraints
 - Verifier Boundary — frozen rules and authority

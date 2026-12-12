@@ -1,11 +1,27 @@
 # Changelog
 
-## 1.5.0-rc.1
+## 1.5.0 - 2026-12-11
 
-- For fragile performance claims, test a change that preserves the expected result. Check output quality and resource use separately. Keep exploratory stress tests distinct from fresh confirmation.
-- Count equivalent variants once per task and difficulty. Supply a roster with matching variant names. An attempt passes only if that same attempt passes all forms. Existing ungrouped input stays compatible.
-- Aim for 45 words for quick decisions while retaining the evidence, caveat and next check. Full reports keep their existing structure.
-- In a small targeted comparison, two masked reviewers agreed on all 30 answers across five questions repeated three times. The candidate met the selected criteria in 14/15 answers versus 11/15 for 1.4. Median length was 40 versus 53 words. Two gains came from a rubric explicitly rewarding the new perturbation method. Other valid stress tests could miss that criterion. General improvement remains unverified.
+### Check the same problem in different forms
+
+- Change an input representation that should preserve the answer. Verify the expected relation and measure cost separately. Keep exploratory stress tests separate from fresh confirmation.
+- Count each task once per difficulty across named variants. Require the same attempt to pass every planned form. Existing ungrouped inputs still work.
+- For quick decisions aim for 35 words, keep essential caveats and cross-check numerical claims against calculations. Full reports retain their sections.
+
+### Evaluation fixes
+
+- All 47 typo prompts now differ from the originals. The wrapper keeps the task and quoted evidence intact.
+- Mixed-language and JSON exports no longer add proof-specific hints. Regenerate noisy packs before comparing versions. Schema 3 is unchanged.
+
+### What we measured
+
+Two masked reviewers per answer assessed three runs of each condition. On 12 questions the final regression replay scored 36/36 for both versions and 35/36 unaided. Median memo length was 32 words for 1.5 versus 41 for 1.4. All conditions passed six of six Python implementation suites. This replay reused the original comparator submissions.
+
+Six fresh follow-up questions yielded 18/18 for 1.5, 17/18 for 1.4 and 15/18 unaided under strict grading. One cluster-randomization question explains the differences. Accepting either reviewer ties all three. These checks support release readiness. They do not establish broad superiority or real GPU performance.
+
+### Packages
+
+Download the standalone skill or Claude Code plugin and verify both archives with SHA256SUMS. The source and plugin copies use the same instructions.
 
 ## 1.4.0 - 2026-12-11
 

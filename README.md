@@ -36,7 +36,7 @@ Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
-## Research Proof 1.5.0-rc.1
+## Research Proof 1.5.0
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
 
@@ -58,7 +58,7 @@ echo '{"k":2,"rows":[{"task":"a","level":8,"baseline":[true,false],"candidate":[
 
 Each row pairs the same task at the same difficulty. Supply exactly k ordered, independently reset attempts per arm. Here both systems succeed once, the candidate loses on the first attempt and neither succeeds consistently. The tool counts tasks passing first, any and all attempts, with paired gains and losses per level. It makes no significance or threshold claim. Check judge validity, costs and independence separately. Count valid task timeouts as failures. Repair invalid infrastructure runs before scoring and retain the incident log.
 
-Method sources include [Anthropic on agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [METR on reliability curves](https://metr.org/time-horizons/), [OpenAI on coding evaluation noise](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) and [DeepMind on evaluator-guided search](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). These inform the protocol. Its behavioral lift remains unmeasured.
+Method sources include [Anthropic on agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [METR on reliability curves](https://metr.org/time-horizons/), [OpenAI on coding evaluation noise](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) and [DeepMind on evaluator-guided search](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/). These inform the protocol. The [1.5 release notes](CHANGELOG.md) report the masked comparison and its limits.
 
 ### Run a fair comparison
 
@@ -83,7 +83,7 @@ node tools/create-research-eval-pack.mjs --baseline-only > baseline.json
 node tools/create-research-eval-pack.mjs > candidate.json
 ```
 
-**Migration.** External packs use schema 3. Use `--diagnostic` for guided debugging. Historical guided scores do not establish blind performance. See the [release notes](CHANGELOG.md).
+**Migration.** Regenerate noisy packs for 1.5. The wrappers preserve embedded evidence and omit grading cues. External packs use schema 3. Use `--diagnostic` for guided debugging. Historical guided scores do not establish blind performance. See the [release notes](CHANGELOG.md).
 
 ## Install
 
