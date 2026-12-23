@@ -1,7 +1,7 @@
 {
   "name": "research-proof-plugin",
-  "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence.",
-  "version": "1.6.0-rc.1",
+  "description": "Find new shapes of solution, break theoretical ceilings and prove what held.",
+  "version": "1.6.0-rc.2",
   "author": {
     "name": "Tony Bonet"
   },

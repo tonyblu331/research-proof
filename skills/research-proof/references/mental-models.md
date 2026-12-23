@@ -2,12 +2,19 @@
 
 Load when the question is fuzzy, the team is attached to an answer, or two people read the same evidence differently. Pick one or two. Each model must change the next action. If it only adds vocabulary, drop it.
 
-The eight discovery moves (Historian, Philosopher, Mathematician, Child, Magician, Plumber, Vandal, Mario) live in frontier-discovery.md. Use those to find ideas. Use these to judge them.
+The first group finds new things. The rest judge them. Do not mix them in one sitting. The eight discovery roles, from Historian to Mario, live in frontier-discovery.md.
 
 ## Pick by symptom
 
 | What you notice | Model |
 | --- | --- |
+| "It can't be done" | Doors, not walls |
+| Everyone has tried to prove it | Refute first |
+| All ideas feel like cousins | Shape under the idea |
+| A weird result nobody wants | Stepping stone |
+| Lots of tuning, tiny gains | Impossible oracle |
+| A win that feels free | Follow the bill |
+| Someone else's wall just fell | Fresh key |
 | Many tests available, no idea which first | Decision first |
 | One explanation, lots of support | Strong inference |
 | Everything passes | Severity |
@@ -20,6 +27,22 @@ The eight discovery moves (Historian, Philosopher, Mathematician, Child, Magicia
 | Several reviewers agree | Shared blind spots |
 | A strong case, no listed doubts | Defeaters |
 | Old rules nobody remembers adding | Stale scaffolding |
+
+## Find the crack
+
+**Doors, not walls.** A limit is a sentence with assumptions in it. List them and try each handle. Trap: claiming to beat a theorem when you only changed the question. Say which part you changed.
+
+**Refute first.** Before joining the queue to prove a belief, spend a round trying to build its opposite. Trap: a counterexample that breaks one of the original conditions.
+
+**Shape under the idea.** Strip the names and numbers. Ask what it keeps, does, trades and drops. Trap: counting new wording as a new idea.
+
+**Stepping stone.** A result can be bad at the goal and still do something nothing else does. Keep it. Trap: keeping everything. Write the one odd thing it does or let it go.
+
+**Impossible oracle.** Pretend the hardest step is free. If the total barely moves, you were pushing the wrong wall. Trap: reporting the oracle as a result.
+
+**Follow the bill.** A broken ceiling usually moves the cost. Find where it went, then ask if a new shape can shrink that too. Trap: stopping at the first win.
+
+**Fresh key.** When a wall falls anywhere, collect the method and try it on siblings the same week. Trap: carrying the words over without the structure.
 
 ## Choose the question
 
@@ -63,4 +86,4 @@ The eight discovery moves (Historian, Philosopher, Mathematician, Child, Magicia
 
 ## What this rests on
 
-The matrix note rests on experiments listed in source-patterns.md. The rest are reasoning tools from philosophy of science, forecasting, forensics and safety engineering. They have not been measured inside this skill. Treat them as prompts for better tests, not as evidence.
+The matrix note rests on experiments listed in source-patterns.md. The rest are reasoning tools from mathematics, invention, philosophy of science, forecasting, forensics and safety engineering. They have not been measured inside this skill. Treat them as prompts for better tests, not as evidence.

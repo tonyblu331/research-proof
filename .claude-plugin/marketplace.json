@@ -4,13 +4,13 @@
     "name": "Tony Bonet"
   },
   "metadata": {
-    "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence."
+    "description": "Find new shapes of solution, break theoretical ceilings and prove what held."
   },
   "plugins": [
     {
       "name": "research-proof-plugin",
       "source": "./plugins/research-proof-plugin",
-      "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence.",
+      "description": "Find new shapes of solution, break theoretical ceilings and prove what held.",
       "author": {
         "name": "Tony Bonet"
       },

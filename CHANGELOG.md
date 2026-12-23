@@ -1,13 +1,22 @@
 # Changelog
 
-## 1.6.0-rc.1 - 2026-12-22
+## 1.6.0-rc.2 - 2026-12-22
+
+### Break ceilings first
+
+- The skill now opens with discovery. Explore and Prove are separate modes, so new ideas are not judged by proof rules too soon.
+- New ceiling-breaking guide: take a limit apart, try each assumption, make new shapes, keep the search from shrinking, assume it already fell, and tell a real crack from a trick.
+- `scripts/shapes.mjs` counts the shapes behind a list of ideas. It flags a collapsed or flat search, thin shapes and untried pairs. Its cutoffs are defaults, not calibrated values.
+- Seven discovery models join the mental models guide.
+- Explore answers have their own short format. Full proof reports keep their headings.
+- A runnable example replays a broken 1985 hashing conjecture and tests one further shape.
 
 ### Check the agent as well as the result
 
 - New agentic research guide. It covers the run contract, warning signs, allowed status by review depth, feedback that does not teach the detector, long runs and retesting after a model change.
 - New mental models guide, picked by symptom. It replaces a list in the operations reference that mostly restated methods.
 - New methods for rival hypotheses, multiverse analysis, forecasts, judge validation, defeaters and adversarial collaboration.
-- The core skill gains a short agent section and six gotchas. It grows from 3,965 to 5,641 bytes.
+- The core skill gains six gotchas. It grows from 3,965 to 7,729 bytes, mostly for discovery.
 - `scripts/freeze.mjs` locks evaluator files, checks them and audits an attempt log. A worker that can edit the lock can lock again, so keep the printed digest elsewhere.
 
 ### Evaluation fixes
@@ -15,11 +24,11 @@
 - The grader only read bare headings such as `Claim`. The same answers with `## Claim`, bold, numbered or colon headings fell from 100% to 45.6% on the 47 existing cases. All of these styles now score the same.
 - Answers with invented results still scored 100%, because the grader matches words. New review flags list numbers and execution claims that do not trace to the task. Flags do not change scores. A person has to read them.
 - The scorer version moves from 3 to 4. Do not compare scores across versions. Regrade saved answers instead.
-- Six new cases cover self-certified metrics, feedback leaks, forking paths, unequal compute, untested judges and stale harness parts. The registry now has 53 cases.
+- Eleven new cases. Five cover false impossibility, proven bounds, shape collapse, early kills and altered statements. Six cover self-certified metrics, feedback leaks, forking paths, unequal compute, untested judges and stale harness parts. The registry now has 58 cases.
 
 ### Not measured
 
-The deterministic cases check the harness. They do not show that a model behaves better with 1.6 than with 1.5. That needs a blind paired run on fresh tasks before a stable release. The review-depth ladder is a policy choice.
+The deterministic cases check the harness. They do not show that a model behaves better or finds more with 1.6 than with 1.5. That needs a blind paired run on fresh tasks, including open problems, before a stable release. The review-depth ladder is a policy choice.
 
 ### Fixed
 

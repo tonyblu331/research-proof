@@ -38,20 +38,32 @@ Don't benchmark your way into the wrong architecture.
 
 ## New in 1.6.0 (release candidate)
 
-**When an agent does the research, it also writes the evidence.** 1.6 adds a way to check both.
+**Built to break ceilings.** Most limits are beliefs, records or habits. Even a real theorem only rules inside its assumptions. 1.6 puts that first.
 
-- [Agentic research](skills/research-proof/references/agentic-research.md) covers the contract, warning signs, review depth, feedback rules, long runs and what to retest when the model changes.
-- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom. Each one has to change the next test.
-- [New methods](skills/research-proof/references/research-methods.md) include multiverse analysis, judge validation, strong-inference tournaments, forecast ledgers, defeater review and adversarial collaboration.
-- A small script locks your evaluator and audits the attempt log.
+1. Write the ceiling as one full sentence and find what holds it up.
+2. Try each assumption as a door.
+3. Make ideas apart, then name the shape under each one.
+4. Protect the odd ones and measure growth, not one point.
+5. Prove what held.
+
+- [Ceiling breaking](skills/research-proof/references/ceiling-breaking.md) has the doors, shape moves, agent crew and real ceilings that fell.
+- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom.
+- [A broken ceiling you can run](examples/broken-ceiling/README.md) replays a 2025 result and pushes it once more.
+- [Agentic research](skills/research-proof/references/agentic-research.md) covers runs where the agent also writes the evidence.
+
+Catch a search that only looks varied:
+
+```sh
+node skills/research-proof/scripts/shapes.mjs ideas.jsonl --window 20
+```
+
+Lock the evaluator before a run and check it after:
 
 ```sh
 node skills/research-proof/scripts/freeze.mjs lock --out lock.json eval/ holdout.csv
 node skills/research-proof/scripts/freeze.mjs check lock.json --digest <printed digest>
 node skills/research-proof/scripts/freeze.mjs audit attempts.jsonl --planned 20
 ```
-
-Keep the digest where the agent cannot write. Each attempt is one JSON line such as `{"id":1,"status":"pass","score":0.9,"reported":true,"log":"runs/1.txt"}`.
 
 The effect of these instructions on live model behavior has not been measured yet. See the [changelog](CHANGELOG.md).
 
@@ -179,6 +191,8 @@ Use research-proof to pressure-test this claim: our agent loop can improve a pro
 
 Good fits:
 
+- limits everyone accepts but nobody has questioned lately
+- searches where every idea looks the same
 - experimental exploration before architecture commitments
 - research roadmaps
 - benchmark reviews
@@ -319,7 +333,7 @@ skills/research-proof/
   SKILL.md
   evals/evals.json
   references/
-  scripts/freeze.mjs
+  scripts/{shapes,freeze}.mjs
 tools/
   lib/
   validate-research-skill.mjs

@@ -34,6 +34,22 @@ Research workflow routers: classify first, then load the smallest checklist.
 - OpenAI deep research / Parameter Golf / GPT-Rosalind: controlled sources, constraints, reproducible scoring, tools, governance, experiment-ready follow-up.
 - xAI Grok 4 / Grok 4 Fast model docs: separate reasoning depth, live tools, context, cost, freshness, risk thresholds, release monitoring.
 
+## Ceiling And Shape Evidence
+
+Checked 2026-12-22.
+
+| Source | What it reports | Limit |
+| --- | --- | --- |
+| [Unit distance disproof](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) | A general model built the counterexample with number theory. Outside mathematicians checked it. | One selected success. Attempt count not given. |
+| [Sum-product disproofs](https://arxiv.org/abs/2607.20525) | Told that counterexamples exist, a model wrote valid proofs in 7 of 8 trials with no tools. | The statement was already known to be true. Checked by the author, not a formal tool. |
+| [Counterexample collection](https://arxiv.org/abs/2608.29595) | Many witnesses were small and explicit. Exact arithmetic checked most of them. It notes a claimed disproof that failed by breaking one condition of the statement. | Draft with internal count mismatches. No attempt rate. |
+| [Principle-level collapse](https://arxiv.org/abs/2610.24291) | 78.3% of 161 assessable runs narrowed to a few principles while candidates still looked varied. Higher temperature, search and mixed models helped little. Hints helped some models only. | Preprint. No tested cure. |
+| [Why model ideas converge](https://arxiv.org/abs/2602.20408) | Sessions start from the same place and then fixate. Personas plus a "make the titles differ" step gave 240 category pairs, against 196 for people. | Consumer product ideas, not science. |
+| [Diversity collapse in agent teams](https://arxiv.org/abs/2604.18005) | Talking early shrinks the idea space. Writing apart first helps. | Read from the abstract page. |
+| [Heuresis](https://arxiv.org/abs/2606.25198) | Search methods moved ideas around but did not expand the frontier. | Read from search extracts. |
+| [Hashing without reordering](https://arxiv.org/abs/2501.02305) | Disproved a 1985 conjecture with a layered table. | Asymptotic result. See examples/broken-ceiling for a small rerun. |
+| [Shortest paths below sorting](https://arxiv.org/abs/2504.17033) | Beat the sorting cost on sparse graphs by dropping the full order. | Asymptotic result. |
+
 ## Agentic Research Evidence
 
 Checked 2026-12-22. "Limit" states what the source does not show.

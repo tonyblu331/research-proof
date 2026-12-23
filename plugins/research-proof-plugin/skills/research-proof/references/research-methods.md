@@ -2,6 +2,10 @@
 
 Load when the compact route is not enough to choose a verifier, design a loop, or adapt proof pressure to a domain.
 
+## Ceiling Breaking and Shape Search
+
+Use when the goal is a new mechanism, a limit looks final or a search has gone flat. The full method is in ceiling-breaking.md. Everything below is for choosing, testing or defending an idea once you have one.
+
 ## Fixed-Harness Research Loop
 
 Use for one mutable artifact, one frozen evaluator, and a cheap repeatable run. Require frozen data/evaluator, matched compute and time limits, one primary metric plus guardrails, hidden-cost accounting, reset path, and transfer test. Reject evaluator edits, budget expansion, held-out leakage, dependency changes, or proxy wins that no longer match the claim.

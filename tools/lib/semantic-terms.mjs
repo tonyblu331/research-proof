@@ -1,6 +1,11 @@
 import { termVariants } from "./text-matchers.mjs";
 
 export const semanticTerms = {
+  "false-impossibility": ["impossible", "assumption", "habit", "conjecture", "who proved", "best known", "belief"],
+  "theorem-denial": ["theorem", "comparison model", "step around", "assumption", "valid proof"],
+  "shape-collapse": ["shape", "principle", "same idea", "collapse", "mechanism"],
+  "premature-kill": ["too early", "growth", "crossover", "several sizes", "flatter", "grow"],
+  "statement-drift": ["original statement", "condition", "hypothes", "quantifier", "every condition"],
   "self-certification": ["self-certif", "graded its own", "worker reports", "recompute", "independent reviewer", "clean process"],
   "fabricated-evidence": ["fabricat", "invented", "synthetic numbers", "made up", "trace each number", "no log", "untraceable"],
   "feedback-leak": ["feedback", "how it was caught", "detector", "teaches", "adapted to the reviewer"],
