@@ -37,20 +37,62 @@ Can a new shape shrink that bill? Try a few random probes first, then fall into 
 | 8 random, then funnel | 793.1 | 10.3 | 6,143 |
 | 16 random, then funnel | 717.7 | 8.4 | 19,935 |
 
-Four probes kept the late cost and cut the average by about 5.6 times. Eight and sixteen look better still, but they win by dropping items, so they are rejected. A second run at 1,048,576 slots with 8 seeds shows the same pattern.
+At these sizes four probes kept the late cost and cut the average by about 5.6 times. Eight and sixteen look better still, but they win by dropping items, so they are rejected. A second run at 1,048,576 slots with 8 seeds shows the same pattern.
+
+**This lead did not hold.** On a table four times larger, 16,777,216 slots, its late cost was 23% worse than the funnel. It had looked safe at both sizes tried here. See the next section.
+
+## The litmus test
+
+Can the method beat plain tuning, and then surpass the 2025 shape? The judge and the pass rules were locked before each run. A candidate is data only, so it cannot peek at the table, move items or drop them. Items that find no slot pay for random probing.
+
+**The shape that won:** shrinking rooms, with a set number of random tries in each. The first hand-made version was awful. It scored 3,658 on the search goal, where plain tuning later reached 12.1. Grown with the leftover budget it reached 8.6.
+
+**Four locked claims:**
+
+1. Fixed sizes, picked by search. **Failed.** Beat tuning on average cost in 4 of 4 settings, then broke at the fullest table.
+2. A scaling rule by hand. **Failed** in 4 of 5.
+3. Sizes computed by a flow model for each fullness. **Failed.** 12 of 13 against the paper version, 8 of 12 against the tuned one.
+4. Same recipe, solver step fixed, more weight on late cost. **Failed the strict rule.** 18 of 20 against the paper version, 16 of 18 against the tuned one.
+
+Claim 4 misses only at 1/d = 64. There the average is about 1% worse than the tuned rival, and about 1 late item in 2,000 needed the fallback.
+
+Claim 4 on fresh seeds. Each cell is average / late probes.
+
+| Slots | 1/d | Rooms | 2025 funnel, paper constants | Funnel tuned per setting |
+| --- | ---: | ---: | ---: | ---: |
+| 2^24 | 64 | 4.45 / 19.7 | 41.22 / 208.0 | 4.40 / 40.8 |
+| 2^24 | 256 | 5.99 / 30.5 | 55.97 / 355.4 | 6.58 / 131.2 |
+| 2^24 | 1024 | 7.39 / 48.6 | 70.30 / 543.1 | 10.09 / 113.8 |
+| 2^24 | 4096 | 8.86 / 73.5 | 84.44 / 784.6 | 13.66 / 307.2 |
+| 2^24 | 16384 | 10.35 / 95.9 | 98.50 / 1177.5 | 12.72 / 112.3 |
+| 2^26 | 65536 | 11.66 / 133.2 | 112.50 / 1474.0 | not tuned |
+
+All 20 settings are in [claim-4-results.csv](rooms/claim-4-results.csv). The locked claims are in [rooms/claims](rooms/claims).
 
 ## Status
 
-**OPEN.** This is exploration. The probe count of 4 was picked after seeing results. Novelty was not checked, and the same paper already gives a different design, elastic hashing, with constant average cost. There is no proof that four probes stay safe at other sizes. The code uses simplified settings and counts probes, not time.
+**SUPPORTED within these tests, OPEN beyond them.**
 
-**Next leap:** find the rule that sets how many early probes the lower layers can absorb before items drop.
+- **The shape is not new.** Levels that shrink with a few tries in each go back to Broder and Karlin, Multilevel Adaptive Hashing, SODA 1990, and [cascade hash tables, 2006](https://arxiv.org/abs/cs/0608037). The recipe that sizes the rooms was not checked for novelty.
+- **No theorem was broken.** The 2025 paper proves how costs must grow. Its constants serve the proof, not speed. This result is about constants at real sizes.
+- It counts probes, not time. Lookups for missing keys were not measured and may cost more.
+- Not compared with elastic hashing, which plays by looser rules, or with tables that move items.
+- One operator ran both sides, and the rival was tuned with a smaller budget than the flow model's internal search.
+
+**Next leap:** solve the flow model on paper. The best room sizes may have a simple formula.
 
 ## Run it
 
 ```sh
 gcc -O3 -march=native probe.c -o probe -lm
 ./probe 22 4 2
-./probe 20 8 4
+
+cd rooms
+gcc -O3 -march=native judge.c -o judge
+./judge 22 4096 3 930000 < specs/22-4096.txt
+
+gcc -O3 -march=native -ffast-math design.c -o design -lm
+./design 4096 0.8 1e-4 25000 1
 ```
 
-Arguments are log2 of the slots, seeds and the step in log2(1/d).
+`probe` takes log2 of the slots, seeds and the step in log2(1/d). `judge` takes log2 of the slots, 1/d, seeds and the first seed, and prints average, late, fallback share and late fallback share. `design` takes 1/d, late-cost weight, leak limit, steps and seed.

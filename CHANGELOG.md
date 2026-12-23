@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0-rc.3 - 2026-12-22
+
+### After the litmus test
+
+- The bar is now to surpass the best rival, tuned for each setting, on every cost that matters.
+- New advice from four locked claims that missed their strict rules: size new shapes with a model, use rules that adapt, rerun wins where things get harder, and count failed claims.
+- The example gains the full run, its judge, specs and results. The shape itself is old. The run also disproved the four-probe lead from rc.2 on a larger table.
+- `shapes.mjs` flagged the tuning log as collapsed and left the varied log alone, as intended. One case, so its cutoffs are still uncalibrated.
+
 ## 1.6.0-rc.2 - 2026-12-22
 
 ### Break ceilings first
@@ -16,7 +25,7 @@
 - New agentic research guide. It covers the run contract, warning signs, allowed status by review depth, feedback that does not teach the detector, long runs and retesting after a model change.
 - New mental models guide, picked by symptom. It replaces a list in the operations reference that mostly restated methods.
 - New methods for rival hypotheses, multiverse analysis, forecasts, judge validation, defeaters and adversarial collaboration.
-- The core skill gains six gotchas. It grows from 3,965 to 7,729 bytes, mostly for discovery.
+- The core skill gains six gotchas. It grows from 3,965 to 8,192 bytes, mostly for discovery.
 - `scripts/freeze.mjs` locks evaluator files, checks them and audits an attempt log. A worker that can edit the lock can lock again, so keep the printed digest elsewhere.
 
 ### Evaluation fixes

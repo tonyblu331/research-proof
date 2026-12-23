@@ -48,7 +48,7 @@ Don't benchmark your way into the wrong architecture.
 
 - [Ceiling breaking](skills/research-proof/references/ceiling-breaking.md) has the doors, shape moves, agent crew and real ceilings that fell.
 - [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom.
-- [A broken ceiling you can run](examples/broken-ceiling/README.md) replays a 2025 result and pushes it once more.
+- [A broken ceiling you can run](examples/broken-ceiling/README.md) replays a 2025 result, then uses the method to surpass its probe counts at real sizes. The failed claims are included.
 - [Agentic research](skills/research-proof/references/agentic-research.md) covers runs where the agent also writes the evidence.
 
 Catch a search that only looks varied:

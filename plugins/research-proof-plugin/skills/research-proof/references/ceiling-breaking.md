@@ -75,6 +75,8 @@ AI search tends to fall into one principle while still looking varied. New wordi
 - Log each try as one JSON line and run `scripts/shapes.mjs`. It counts effective shapes, spots a flat search, lists thin shapes and shows untried pairs.
 - When it reports collapse, ban the leading shape for one round and open another door. Raising temperature is a weak fix.
 - A new principle handed over as a hint often dies young. Give it its own budget and let it improve against itself first.
+- A first try at a new shape is mostly bad sizing. Do not guess the dials. Write a small model of the flow, cost or physics, search in the model, then check on the real judge. If the two disagree, fix that before anything else. The gap is a bug or a discovery.
+- Give the design a rule that adapts to conditions. Fixed numbers tuned in one place tend to break in the next.
 - Keep strange failures. Note what they did that nothing else did. They are stepping stones.
 
 ```json
@@ -97,9 +99,11 @@ Guard: this framing invites invented steps. Offer "incomplete, stuck here" as a 
 
 - **Statement check.** Copy the original claim. Tick each condition against your example. A changed quantifier or an illegal object ends it.
 - **Smallest witness.** Shrink the example until a person or a short exact program can check it. Use exact arithmetic where rounding could decide it.
+- **Surpass check.** Tune the best rival with a real budget for each setting. Win on every cost that matters. Beating an untuned paper version is a start, not the bar.
 - **Growth check.** Test at several sizes and state the crossover. One point is not a new curve.
 - **Cost check.** Find where the saving went: average case, memory, setup, energy, people, failures.
 - **Dropped work check.** Count everything the method refused, skipped or lost.
+- **Claim count.** Each failed claim stays on the record. A retry needs a new lock and fresh data.
 - **Name check.** Search for the same shape under other names. Say "novelty not checked" until done.
 - **Why check.** Explain the crack in three sentences. If nobody can, keep digging. The reason is often worth more than the result.
 
@@ -126,7 +130,7 @@ Let explorers see the archive of shapes only after their first round. Rank ideas
 
 The shape behind them: an unproven belief about the best structure, a byproduct treated as a requirement, or a tool from far away that nobody carried over.
 
-A runnable version of the hash table case is in the repository under `examples/broken-ceiling`.
+A runnable version of the hash table case is in the repository under `examples/broken-ceiling`. It includes a full run of this method, with three failed claims and what each one taught.
 
 ## Honest limits
 

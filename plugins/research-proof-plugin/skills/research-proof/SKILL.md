@@ -5,10 +5,10 @@ license: MIT
 compatibility: Agent Skills, Claude Code, Codex and skills.sh. The optional scripts need Node 18 or later.
 metadata:
   author: Tony Bonet
-  version: 1.6.0-rc.2
+  version: 1.6.0-rc.3
 ---
 
-Find the shape nobody tried. Break the ceiling it lives under. Then prove it held.
+Find the shape nobody tried. Break the ceiling it lives under. Then prove it held. The bar is to surpass the best known result, not match it.
 
 A ceiling is a sentence with assumptions inside. Most are beliefs, records or habits. A valid theorem cannot be beaten, but it only rules inside its assumptions, and each assumption is a door.
 
@@ -30,13 +30,13 @@ Load references/ceiling-breaking.md for doors, shape moves, real cases and agent
 3. **List every assumption and try each door.** Unproven: attack it head on and hunt a counterexample first. Proven: keep the theorem, change one assumption.
 4. **Generate shapes apart.** Different sessions, different home fields, no sharing until each has written its ideas. Ask what the solution would look like if the obvious mechanism did not exist.
 5. **Name each shape.** What it stores, its basic move, what it trades and which assumption it breaks. Same four answers means same shape. Track them with scripts/shapes.mjs.
-6. **Protect odd shapes.** Give each promising one several attempts to grow before it faces a polished rival.
+6. **Protect odd shapes.** Give each promising one several attempts to grow before it faces a polished rival. If it has sizes or dials, do not guess them. Build a cheap model, search there and check it against the real judge.
 7. **Probe growth, not one point.** Measure at several sizes. Losing today with a flatter curve is a lead. Find where the curves cross.
 8. **When ideas collapse into one shape, change the principle.** More samples or more randomness rarely fix it.
 9. **Assume it already fell.** Ask a fresh session to build the break, and another to prove it cannot exist. Study where each gets stuck.
 10. **Push once more.** After a win, ask what it cost, then look for the shape that removes that cost.
 
-A win names the broken assumption, the new bound or best result, where the cost went and the crossover point. Then switch to Prove.
+A win beats the strongest rival, tuned for each setting, on every cost that matters. A tie or a trade is a lead. A win names the broken assumption, the new bound or best result, where the cost went and the crossover point. Then switch to Prove.
 
 ## Core Discipline
 
@@ -52,6 +52,8 @@ If an agent did the work, load references/agentic-research.md. Keep the metric o
 
 - A counterexample must satisfy every condition in the original statement. Check them one by one before celebrating.
 - Clean wins can hide dropped work. Count failures, skipped inputs and rejected items beside the score.
+- A win at one size is a lead. Rerun it where things get harder before you believe it.
+- Every retry is a new claim. Lock it, use fresh data and report how many failed first.
 - "Impossible" from a model or an expert is a claim. Ask for the theorem and its assumptions.
 - A crashed run followed by clean numbers is a red flag. Trace each number to a log or write NOT RUN.
 - New to you is not new to the world. Search for the shape under other fields' names before claiming novelty.
