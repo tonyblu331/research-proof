@@ -5,7 +5,7 @@ license: MIT
 compatibility: Agent Skills, Claude Code, Codex and skills.sh. The optional scripts need Node 18 or later.
 metadata:
   author: Tony Bonet
-  version: 1.6.0-rc.3
+  version: 1.6.0-rc.4
 ---
 
 Find the shape nobody tried. Break the ceiling it lives under. Then prove it held. The bar is to surpass the best known result, not match it.
@@ -23,20 +23,18 @@ Start in Explore when the user wants something new, when progress is flat or whe
 
 ## Break the ceiling
 
-Load references/ceiling-breaking.md for doors, shape moves, real cases and agent setup.
+Short on time? Do these in order and skip nothing. Each note is one line in your log or reply.
 
-1. **Write the ceiling as one full sentence.** Who cannot do what, in which model, at what cost, for which inputs.
-2. **Find what holds it up.** Theorem, conditional result, conjecture, best known result or habit. Trace it to the source. "Everyone knows" is a habit until shown otherwise.
-3. **List every assumption and try each door.** Unproven: attack it head on and hunt a counterexample first. Proven: keep the theorem, change one assumption.
-4. **Generate shapes apart.** Different sessions, different home fields, no sharing until each has written its ideas. Ask what the solution would look like if the obvious mechanism did not exist.
-5. **Name each shape.** What it stores, its basic move, what it trades and which assumption it breaks. Same four answers means same shape. Track them with scripts/shapes.mjs.
-6. **Protect odd shapes.** Give each promising one several attempts to grow before it faces a polished rival. If it has sizes or dials, do not guess them. Build a cheap model, search there and check it against the real judge.
-7. **Probe growth, not one point.** Measure at several sizes. Losing today with a flatter curve is a lead. Find where the curves cross.
-8. **When ideas collapse into one shape, change the principle.** More samples or more randomness rarely fix it.
-9. **Assume it already fell.** Ask a fresh session to build the break, and another to prove it cannot exist. Study where each gets stuck.
-10. **Push once more.** After a win, ask what it cost, then look for the shape that removes that cost.
+1. **Note the ceiling and what holds it up.** Theorem, conjecture, best known result or habit. A valid theorem stays. Change one of its assumptions instead.
+2. **Look at the real data or cases first.** Hunt for structure the ceiling ignores. Get one working break.
+3. **Stop before you polish.** The first big win is the most common place to quit too early. Note three things: the best floor you can estimate now, the gap left, and one assumption that every try so far shares.
+4. **Build a second shape that breaks that shared assumption.** Do it even if the first is optimal. "Optimal" means optimal inside its own rules. Order, direction, blocks, one step at a time and fixed roles are common hidden rules.
+5. **Give the odd one a fair run.** Several tries, sizes from a cheap model instead of guesses, and a check across sizes or conditions. Then compare on data neither one has seen.
+6. **Repeat 3 to 5** until the gap is explained or the budget ends. Report the gap you could not explain.
 
-A win beats the strongest rival, tuned for each setting, on every cost that matters. A tie or a trade is a lead. A win names the broken assumption, the new bound or best result, where the cost went and the crossover point. Then switch to Prove.
+Load references/ceiling-breaking.md when stuck, when the limit looks proven or when a search runs long. It has the doors, shape moves, real cases, agent crew and the "assume it already fell" method. For long searches log each try and run scripts/shapes.mjs.
+
+A win beats the strongest rival, tuned for each setting, on every cost that matters. A tie or a trade is a lead. Name the broken assumption, the new best, where the cost went and the crossover point. Then switch to Prove.
 
 ## Core Discipline
 
@@ -63,7 +61,6 @@ If an agent did the work, load references/agentic-research.md. Keep the metric o
 
 Load selectively.
 
-- Ceilings, impossibility, new shapes or stuck search → references/ceiling-breaking.md.
 - Frontier discovery and mapping where a result fails → references/frontier-discovery.md. Locate and challenge the limit.
 - Fuzzy question or a team stuck on one view → references/mental-models.md.
 - Math → references/proof-methods.md. Seek counterexamples, then prove the invariant under explicit assumptions.

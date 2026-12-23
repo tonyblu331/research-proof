@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0-rc.4 - 2026-12-22
+
+### After the first blind test
+
+- rc.3 showed no clear benefit over the same model without the skill. On one of two problems all three skill agents did worse. See evaluation/blind-test-1.
+- The agents skipped most discovery steps, so ten steps are now six and each note is one line.
+- New stop before polishing: note the floor, the gap and the assumption every try shares, then build a second shape that breaks it.
+- These changes are untested.
+
 ## 1.6.0-rc.3 - 2026-12-22
 
 ### After the litmus test
@@ -25,7 +34,7 @@
 - New agentic research guide. It covers the run contract, warning signs, allowed status by review depth, feedback that does not teach the detector, long runs and retesting after a model change.
 - New mental models guide, picked by symptom. It replaces a list in the operations reference that mostly restated methods.
 - New methods for rival hypotheses, multiverse analysis, forecasts, judge validation, defeaters and adversarial collaboration.
-- The core skill gains six gotchas. It grows from 3,965 to 8,192 bytes, mostly for discovery.
+- The core skill gains six gotchas. It grows from 3,965 to 7,806 bytes, mostly for discovery.
 - `scripts/freeze.mjs` locks evaluator files, checks them and audits an attempt log. A worker that can edit the lock can lock again, so keep the printed digest elsewhere.
 
 ### Evaluation fixes
@@ -37,7 +46,7 @@
 
 ### Not measured
 
-The deterministic cases check the harness. They do not show that a model behaves better or finds more with 1.6 than with 1.5. That needs a blind paired run on fresh tasks, including open problems, before a stable release. The review-depth ladder is a policy choice.
+The deterministic cases check the harness. They do not show that a model finds more with the skill. The first blind test of rc.3 found no clear difference. A stable release needs a better result on harder, fresh problems. The review-depth ladder is a policy choice.
 
 ### Fixed
 

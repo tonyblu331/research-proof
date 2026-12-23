@@ -1,0 +1,13 @@
+agent,arm,problem,score,failures
+250dc3,plain,pooling,179.44,0
+5199c0,skill,pooling,183.36,0
+c31e27,skill,pooling,184.13,0
+d76ff8,skill,pooling,183.625,0
+ffc321,plain,pooling,183.235,0
+250dc3,plain,telemetry,4029.25,0
+4118c3,plain,telemetry,4029.25,0
+5199c0,skill,telemetry,4029.5,0
+c31e27,skill,telemetry,4022.625,0
+d76ff8,skill,telemetry,4022.375,0
+ffc321,plain,telemetry,4029.125,0
+4118c3,plain,pooling,176.2,0

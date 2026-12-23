@@ -40,10 +40,10 @@ Don't benchmark your way into the wrong architecture.
 
 **Built to break ceilings.** Most limits are beliefs, records or habits. Even a real theorem only rules inside its assumptions. 1.6 puts that first.
 
-1. Write the ceiling as one full sentence and find what holds it up.
-2. Try each assumption as a door.
-3. Make ideas apart, then name the shape under each one.
-4. Protect the odd ones and measure growth, not one point.
+1. Note the ceiling and what holds it up.
+2. Find structure it ignores and get one working break.
+3. Stop before polishing. Note the floor, the gap and the assumption every try shares.
+4. Build a second shape that breaks that assumption and give it a fair run.
 5. Prove what held.
 
 - [Ceiling breaking](skills/research-proof/references/ceiling-breaking.md) has the doors, shape moves, agent crew and real ceilings that fell.
@@ -65,7 +65,7 @@ node skills/research-proof/scripts/freeze.mjs check lock.json --digest <printed 
 node skills/research-proof/scripts/freeze.mjs audit attempts.jsonl --planned 20
 ```
 
-The effect of these instructions on live model behavior has not been measured yet. See the [changelog](CHANGELOG.md).
+**Does it help?** Not shown yet. In a [first blind test](evaluation/blind-test-1/README.md) rc.3 made no clear difference. rc.4 changes the steps the agents skipped and has not been tested.
 
 ## Research Proof 1.5.0
 

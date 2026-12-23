@@ -77,6 +77,7 @@ AI search tends to fall into one principle while still looking varied. New wordi
 - A new principle handed over as a hint often dies young. Give it its own budget and let it improve against itself first.
 - A first try at a new shape is mostly bad sizing. Do not guess the dials. Write a small model of the flow, cost or physics, search in the model, then check on the real judge. If the two disagree, fix that before anything else. The gap is a bug or a discovery.
 - Give the design a rule that adapts to conditions. Fixed numbers tuned in one place tend to break in the next.
+- Expect the first shape to win the room. In one blind test three agents each found the same hidden structure, built the same shape and proved it best inside its own rules. Two others dropped one of those rules and did better.
 - Keep strange failures. Note what they did that nothing else did. They are stepping stones.
 
 ```json
