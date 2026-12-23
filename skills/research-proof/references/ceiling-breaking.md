@@ -43,6 +43,8 @@ A shared belief can sound like a theorem. Find the original source and read the 
 
 Pick the door with the most upside, not the easiest one. Then ask for the impossible version: a free oracle for one step. If even that does not help much, that step is not the ceiling.
 
+**Open doors in pairs.** A single door may look shut only because a second rule still holds the frame. Before you call a ceiling solid, try each pair. proof-tools.md shows how to do this with a checker, and its example has no single key but two different pairs.
+
 ## 3. Make new shapes
 
 A shape is the structure under an idea. Record four things:

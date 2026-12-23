@@ -1,0 +1,38 @@
+namespace doors.tests
+
+test "no single rule breaks the ceiling but two pairs do" {
+    let one = doors.find(4, 1) { d: u64 => doors.power.probe(15, 5, d) }
+    assert one.keys.len() == 0 && !one.complete && one.walls.len() == 0
+    let all = doors.find(4, 4) { d: u64 => doors.power.probe(15, 5, d) }
+    assert all.complete && all.keys.len() == 2
+    assert all.keys[0].drop == 3 && all.keys[1].drop == 12
+}
+
+test "every key cuts every wall" {
+    let f = doors.find(4, 4) { d: u64 => doors.power.probe(15, 5, d) }
+    assert f.walls.len() == 4
+    for w in 0..f.walls.len() { for k in 0..f.keys.len() { assert f.walls[w] & f.keys[k].drop != 0 } }
+}
+
+test "a harder goal stands with every rule gone" {
+    let f = doors.find(4, 4) { d: u64 => doors.power.probe(15, 4, d) }
+    assert f.complete && f.keys.len() == 0 && f.probes == 16
+}
+
+test "a search that stopped early is never a proof" {
+    let f = doors.find(2, 2) { d: u64 => if d == 1 { doors.Probe.Unsure { why: "ran out" } } else { doors.Probe.Holds } }
+    assert !f.complete && f.unsure.len() == 1 && f.walls.len() == 0
+}
+
+test "a claim that is already false is called out" {
+    let f = doors.find(4, 4) { d: u64 => doors.power.probe(15, 6, d) }
+    assert f.keys.len() == 1 && f.keys[0].drop == 0
+    assert doors.report("x", doors.power.rules(), f).contains("NOT A CEILING")
+}
+
+test "illegal moves are refused by the model" {
+    let m = doors.power.Chain { goal: 15, budget: 5, drop: 0 }
+    let s = doors.power.State { held: 2, last: 1, used: 0 }
+    assert verify.Model.step(m, s, doors.power.Move.Times { a: 4, b: 1 }) is .None
+    assert verify.Model.step(m, s, doors.power.Move.Times { a: 1, b: 1 }) is .Some(_)
+}

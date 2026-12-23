@@ -132,3 +132,10 @@ counterexample if bridge fails
 - SIGGRAPH: https://s2025.siggraph.org/program/technical-papers/
 - Medical/reporting: https://www.prisma-statement.org/prisma-2020-checklist ; https://www.spirit-statement.org/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237/ ; https://www.bmj.com/content/385/bmj-2023-078378 ; https://www.cdc.gov/acip-grade-handbook/hcp/chapter-7-grade-criteria-determining-certainty-of-evidence/index.html
 - Causal/design/systems/open science: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/ ; https://mitpress.mit.edu/9780262354752/the-sciences-of-the-artificial/ ; https://www.nasa.gov/reference/systems-engineering-handbook/ ; https://www.nature.com/srep/journal-policies/registered-reports
+
+## Keys and Walls
+
+- The link between smallest conflicts and smallest repairs goes back to Reiter in 1987 and was developed by Liffiton and Sakallah in 2008. Each family is the set of minimal hitting sets of the other. A clear statement is Proposition 5 in [Efficiently Explaining CSPs with Unsatisfiable Subset Optimization](https://arxiv.org/pdf/2105.11763). This skill calls them walls and keys.
+- The [TLA+ water jug lesson](https://learning.tlapl.us/intro/platform/) asks the checker to defend "not solved". The violation it reports is the shortest solution.
+- Prediction error is a poor guide where outcomes are random. See [Burda and others, 2018](https://arxiv.org/abs/1808.04355). [Hou and others, 2025](https://arxiv.org/abs/2509.25438) reward improvement in the prediction instead. Both study learning agents, so the advice for people and research agents is an analogy.
+- [Blood](https://github.com/anomalyco/blood) calls itself early pre-alpha. [Rattle and AnTT](https://github.com/anthropics/rattle) are an unmaintained research preview with known gaps.

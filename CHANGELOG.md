@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.0-rc.5 - 2026-12-23
+
+### Loose ideas, strict judge
+
+- Second blind test: no clear difference again. All six agents beat the old methods under the test's own score, with or without the skill. That score left out math and memory, so several wins were not real. See evaluation/blind-test-2.
+- Two modes become three rooms: Play, Clash and Pin. The ceiling steps are now pulls in any order. Only two stay required.
+- New bill to run before claiming a win: the rival the user really runs, every cost, the user's hard limits, a scramble test and a look at the output. Each line comes from a mistake made in that test or right after it.
+- New proof tools guide and a runnable kit in `proof`. `doors`, in Blood, finds the smallest sets of rules that break a ceiling and prints the way through. `floor`, in AnTT, proves a bound for every size.
+- New models: keys and walls, say it backwards, learning over surprise, and a table of methods that contradict each other with the question between them.
+- None of this has been tested against agents working without the skill.
+
 ## 1.6.0-rc.4 - 2026-12-22
 
 ### After the first blind test

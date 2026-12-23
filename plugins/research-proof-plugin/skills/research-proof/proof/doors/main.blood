@@ -1,0 +1,11 @@
+namespace doors.main
+
+/// Prints the doors for x^15 under the school method's 6 multiplies.
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let goal: u64 = 15
+        let f = doors.find(4, 4) { drop: u64 => doors.power.probe(goal, 5, drop) }
+        let text = doors.report("x^15 needs 6 multiplies", doors.power.rules(), f)
+        try { std.sys.Stdio.write_out(text)?; 0u8 } catch { std.sys.IoError { .. } => 1u8 }
+    }
+}

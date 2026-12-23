@@ -2,7 +2,7 @@
 
 Load when the question is fuzzy, the team is attached to an answer, or two people read the same evidence differently. Pick one or two. Each model must change the next action. If it only adds vocabulary, drop it.
 
-The first group finds new things. The rest judge them. Do not mix them in one sitting. The eight discovery roles, from Historian to Mario, live in frontier-discovery.md.
+The first two groups find new things. The rest judge them. Do not mix them in one sitting. Models that disagree with each other are the most useful pair you can pick. The eight discovery roles, from Historian to Mario, live in frontier-discovery.md.
 
 ## Pick by symptom
 
@@ -10,6 +10,10 @@ The first group finds new things. The rest judge them. Do not mix them in one si
 | --- | --- |
 | "It can't be done" | Doors, not walls |
 | Everyone has tried to prove it | Refute first |
+| Every single change does nothing | Keys and walls |
+| You want a design, not a verdict | Say it backwards |
+| Two good rules say opposite things | Let them fight |
+| Lots of odd results, no idea which to chase | Learning, not surprise |
 | All ideas feel like cousins | Shape under the idea |
 | A weird result nobody wants | Stepping stone |
 | Lots of tuning, tiny gains | Impossible oracle |
@@ -43,6 +47,33 @@ The first group finds new things. The rest judge them. Do not mix them in one si
 **Follow the bill.** A broken ceiling usually moves the cost. Find where it went, then ask if a new shape can shrink that too. Trap: stopping at the first win.
 
 **Fresh key.** When a wall falls anywhere, collect the method and try it on siblings the same week. Trap: carrying the words over without the structure.
+
+**Keys and walls.** A key is a smallest set of rules whose removal breaks the ceiling. A wall is a smallest set that holds it. Every key cuts every wall. Trap: testing one rule at a time and calling the ceiling solid. See proof-tools.md.
+
+**Say it backwards.** Claim the thing is impossible and make a checker defend that. The counterexample is the design. Trap: a model so small that the good move was never allowed.
+
+**Learning, not surprise.** Surprise alone is a bad guide, since noise surprises you forever. Write a guess before each try. Chase the places where your guesses get better. Park the ones that stay random. Trap: dropping a strange result after one look.
+
+## Let them fight
+
+Good methods contradict each other. That is not a flaw to clean up. Each one is right somewhere, and the border between them is where new ideas sit.
+
+Pick a pair. Run both sides honestly. Then ask three questions: where does each one win, what does each one assume, and what would have to be true for both to be right?
+
+| One side | The other side | The question between them |
+| --- | --- | --- |
+| Remove parts until it breaks | Add a dimension until it is easy | Which part only exists because of the space you chose? |
+| Prove it can't be done | Assume it is already done | Where does the proof get stuck? |
+| Follow the data | Follow the theory | What does the theory forbid that the data shows? |
+| Go deep on one idea | Try twenty shallow ones | What do the twenty share? |
+| Exact | Good enough | Who would notice the error, and when? |
+| Do less work | Do the work once and share it | What is being computed twice? |
+| Copy the best rival | Refuse to look at the rival | What did the blind version do that nobody else does? |
+| Expert view | Beginner view | Which rule can the expert not explain? |
+
+Do not settle a fight by voting or by splitting the difference. Settle it with a case where the two must give different answers. If no such case exists, they are one idea in two outfits.
+
+Give each side its own session when you can. One mind defending both tends to make peace too soon.
 
 ## Choose the question
 

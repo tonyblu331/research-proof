@@ -38,6 +38,10 @@ Don't benchmark your way into the wrong architecture.
 
 ## New in 1.6.0 (release candidate)
 
+**Loose ideas, strict judge.** Three rooms: Play, Clash and Pin. Methods that contradict each other are put to work instead of tidied away. A checker is asked to prove "this can't be done", and when it fails, its counterexample is the new design.
+
+Two blind tests so far found no clear benefit over the same model without the skill. This version is the answer to those and is untested. See [test 1](evaluation/blind-test-1/README.md) and [test 2](evaluation/blind-test-2/README.md).
+
 **Built to break ceilings.** Most limits are beliefs, records or habits. Even a real theorem only rules inside its assumptions. 1.6 puts that first.
 
 1. Note the ceiling and what holds it up.
@@ -47,7 +51,8 @@ Don't benchmark your way into the wrong architecture.
 5. Prove what held.
 
 - [Ceiling breaking](skills/research-proof/references/ceiling-breaking.md) has the doors, shape moves, agent crew and real ceilings that fell.
-- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom.
+- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom. Some of them contradict each other on purpose.
+- [Proof tools](skills/research-proof/references/proof-tools.md) and the runnable [proof kit](skills/research-proof/proof/README.md), in Blood and AnTT, find the smallest sets of rules that break a ceiling and prove the floor under it.
 - [A broken ceiling you can run](examples/broken-ceiling/README.md) replays a 2025 result, then uses the method to surpass its probe counts at real sizes. The failed claims are included.
 - [Agentic research](skills/research-proof/references/agentic-research.md) covers runs where the agent also writes the evidence.
 
