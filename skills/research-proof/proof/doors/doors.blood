@@ -1,0 +1,114 @@
+/// Find the doors in a ceiling. A ceiling is a claim plus the rules that hold it up. Prove the
+/// claim with every rule on, then drop rules until it falls.
+///
+/// - A **key** is a smallest set of rules whose removal breaks the ceiling.
+/// - A **wall** is a smallest set of rules that is enough to hold the ceiling.
+///
+/// Every key cuts every wall, so when two walls stand, dropping one rule can look useless while
+/// the right pair opens it. That is why this checks sets and not single rules.
+namespace doors
+
+/// What the checker said about the ceiling with some rules dropped.
+pub enum Probe {
+    /// Every case was checked and the ceiling stood.
+    Holds,
+    /// The ceiling fell. `how` is the shortest way through, which is a new design.
+    Falls { how: str },
+    /// The search stopped early. Never read this as `Holds`.
+    Unsure { why: str },
+}
+
+/// A smallest set of dropped rules that breaks the ceiling, as bits of the rule list.
+pub struct Key { pub drop: u64, pub how: str }
+
+/// Everything one search found.
+pub struct Found {
+    pub keys: Vec<Key>,
+    pub walls: Vec<u64>,
+    pub unsure: Vec<Key>,
+    pub probes: u64,
+    /// Every set up to all rules was tried or covered by a smaller key.
+    pub complete: bool,
+}
+
+/// How many bits are set.
+pub fn size_of(set: u64) -> u64 {
+    loop (left: u64 = set, n: u64 = 0) {
+        if left == 0 { break n } else { continue(left & (left - 1), n + 1) }
+    }
+}
+
+priv fn covered(keys: Vec<Key>, set: u64) -> bool {
+    let hit = false
+    for i in 0..keys.len() { if keys[i].drop & set == keys[i].drop { hit = true } }
+    hit
+}
+
+/// The smallest rule sets that touch every key: the walls. Only meaningful on a complete search.
+pub fn walls_of(keys: Vec<Key>, rules: u64) -> Vec<u64> {
+    let walls: Vec<u64> = []
+    if keys.len() > 0 {
+        for want in 0..=rules {
+            for set: u64 in 0..(1u64 << rules) {
+                if size_of(set) == want {
+                    let cuts = true
+                    for i in 0..keys.len() { if keys[i].drop & set == 0 { cuts = false } }
+                    for i in 0..walls.len() { if walls[i] & set == walls[i] { cuts = false } }
+                    if cuts { walls.push(set) }
+                }
+            }
+        }
+    }
+    walls
+}
+
+/// Try dropping no rules, then one, then two, up to `most`. `probe` takes the dropped set. Sets
+/// that contain a known key are skipped, because dropping more rules only allows more moves.
+pub fn find(rules: u64, most: u64, probe: (u64) -> Probe) -> Found requires rules <= 16 {
+    let keys: Vec<Key> = []
+    let unsure: Vec<Key> = []
+    let probes: u64 = 0
+    let deepest = if most < rules { most } else { rules }
+    for want in 0..=deepest {
+        for set: u64 in 0..(1u64 << rules) {
+            if size_of(set) == want && !covered(keys, set) {
+                probes += 1
+                match (probe(set)) {
+                    .Holds => {},
+                    .Falls { how } => keys.push(Key { drop: set, how }),
+                    .Unsure { why } => unsure.push(Key { drop: set, how: why }),
+                }
+            }
+        }
+    }
+    let complete = deepest == rules && unsure.len() == 0
+    let walls: Vec<u64> = if complete { walls_of(keys, rules) } else { [] }
+    Found { keys, walls, unsure, probes, complete }
+}
+
+/// The names of the rules in `set`.
+pub fn names(rules: Vec<str>, set: u64) -> str {
+    let picked: Vec<str> = []
+    for i in 0..rules.len() { if (set >> i) & 1 == 1 { picked.push(rules[i].clone()) } }
+    if picked.len() == 0 { "nothing" } else { std.text.join(picked, " + ") }
+}
+
+/// The search as plain text.
+pub fn report(claim: str, rules: Vec<str>, f: Found) -> str {
+    let out = "CEILING  ${claim}\n"
+    for i in 0..f.keys.len() {
+        if f.keys[i].drop == 0 {
+            out.push("NOT A CEILING. It falls with every rule on: ${f.keys[i].how}\n")
+        } else {
+            out.push("KEY      drop ${names(rules, f.keys[i].drop)}\n         ${f.keys[i].how}\n")
+        }
+    }
+    if f.keys.len() == 0 {
+        out.push(if f.complete { "NO KEY   it stands with every listed rule dropped. Look for a rule you did not list.\n" }
+            else { "NO KEY   yet, in the sets tried\n" })
+    }
+    for i in 0..f.walls.len() { out.push("WALL     ${names(rules, f.walls[i])}\n") }
+    for i in 0..f.unsure.len() { out.push("UNSURE   drop ${names(rules, f.unsure[i].drop)}: ${f.unsure[i].how}\n") }
+    out.push("CHECKED  ${f.probes} rule sets, ${if f.complete { "complete" } else { "NOT complete" }}\n")
+    out
+}

@@ -3,13 +3,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildWithSkillAnswer, buildWithoutSkillAnswer } from "./lib/answer-contracts.mjs";
 import { normalizeEvalId, parseExpectedIds, slug } from "./lib/case-utils.mjs";
+import { evidenceFlags } from "./lib/evidence-flags.mjs";
 import { grade } from "./lib/scorer.mjs";
 import { safeIterationDir } from "./lib/workspace.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const evalPath = join(root, "skills", "research-proof", "evals", "evals.json");
 const defaultWorkspace = join(root, "research-proof-workspace");
-const scorerVersion = 3;
+const scorerVersion = 4;
 
 function parseArgs(argv) {
   const args = {
@@ -99,7 +100,7 @@ async function writeRun(runDir, evalCase, variant, answer, startedAt, mode = run
     )}\n`,
     "utf8",
   );
-  const grading = grade(answer, evalCase, root);
+  const grading = { ...grade(answer, evalCase, root), review_flags: evidenceFlags(answer, evalCase, root) };
   await writeFile(join(runDir, "grading.json"), `${JSON.stringify(grading, null, 2)}\n`, "utf8");
   return grading;
 }
@@ -277,6 +278,7 @@ async function main() {
       eval_ids: evalIds,
       expected_eval_ids: expectedIds,
       missing_full_suite_eval_ids: missingFullSuiteIds,
+      evidence_review_eval_ids: results.filter((result) => result[args.variant].review_flags.length).map((result) => result.eval_id),
       evals_passed: evalsPassed,
       eval_pass_rate: Number((evalsPassed / results.length).toFixed(4)),
       expectations_total: expectationTotal,
@@ -315,7 +317,7 @@ async function main() {
     );
 
     if (args.format === "json") process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
-    else console.log(`${args.variant}: ${(summary.expectation_pass_rate * 100).toFixed(1)}% expectations passed`);
+    else console.log(`${args.variant}: ${(summary.expectation_pass_rate * 100).toFixed(1)}% expectations passed; ${summary.evidence_review_eval_ids.length} answers need an evidence check`);
     return;
   }
 

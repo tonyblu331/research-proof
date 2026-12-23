@@ -3,7 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const currentScorerVersion = 3;
+const currentScorerVersion = 4;
 
 function parseArgs(argv) {
   const args = {

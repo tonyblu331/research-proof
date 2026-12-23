@@ -1,0 +1,99 @@
+/// A worked ceiling: reach x^n with the fewest multiplies. The school method squares, or squares
+/// and multiplies by x. It looks final until two quiet rules go at the same time.
+namespace doors.power
+
+/// Rules, one bit each. A set bit in `drop` means the rule is gone.
+pub fn rules() -> Vec<str> {
+    ["use only x or the last value", "keep one value besides x", "values only grow", "no dividing"]
+}
+
+/// `held` has bit e set when x^e is in hand. x itself is always there.
+@derive(Eq, Hash, Copy)
+pub struct State { pub held: u64, pub last: u64, pub used: u64 }
+
+@derive(Eq, Hash, Copy)
+pub enum Move {
+    Times { a: u64, b: u64 },
+    Over { a: u64, b: u64 },
+}
+
+@derive(Copy)
+pub struct Chain { pub goal: u64, pub budget: u64, pub drop: u64 }
+
+priv fn gone(m: Chain, rule: u64) -> bool { (m.drop >> rule) & 1 == 1 }
+
+priv fn has(held: u64, e: u64) -> bool { e < 64 && (held >> e) & 1 == 1 }
+
+pub fn result(a: Move) -> u64 {
+    match (a) {
+        .Times { a, b } => a + b,
+        .Over { a, b } => if a > b { a - b } else { 0 },
+    }
+}
+
+/// Is `a` legal in `s`? One place decides, so `actions` and `step` cannot disagree.
+pub fn legal(m: Chain, s: State, a: Move) -> bool {
+    let (left, right, divides) = match (a) {
+        .Times { a, b } => (a, b, false),
+        .Over { a, b } => (a, b, true),
+    }
+    let e = result(a)
+    let near = left == s.last && (right == 1 || right == s.last)
+    s.used < m.budget && has(s.held, left) && has(s.held, right)
+        && e >= 1 && e < 64 && !has(s.held, e)
+        && (near || gone(m, 0))
+        && (e > s.last || gone(m, 2))
+        && (!divides || gone(m, 3))
+}
+
+impl verify.Model<State, Move> for Chain {
+    fn init(_m: Self, mut out: Vec<State>) { out.push(State { held: 2, last: 1, used: 0 }) }
+
+    fn actions(m: Self, s: State, mut out: Vec<Move>) {
+        for a: u64 in 1..64 {
+            if has(s.held, a) {
+                for b: u64 in 1..=a {
+                    if legal(m, s, .Times { a, b }) { out.push(.Times { a, b }) }
+                    if legal(m, s, .Over { a, b }) { out.push(.Over { a, b }) }
+                }
+            }
+        }
+    }
+
+    fn step(m: Self, s: State, a: Move) -> Option<State> {
+        if legal(m, s, a) {
+            let e = result(a)
+            let kept: u64 = if gone(m, 1) { s.held } else { 2 }
+            .Some(State { held: kept | (1u64 << e), last: e, used: s.used + 1 })
+        } else {
+            .None
+        }
+    }
+
+    /// The claim, said backwards: "the goal is never reached". A break is the method we want.
+    fn check(m: Self, s: State, mut broken: Vec<verify.FailureId>) {
+        if has(s.held, m.goal) { broken.push(verify.FailureId.invariant("reached", .Custom("goal"))) }
+    }
+}
+
+priv fn show(steps: Vec<Move>) -> str {
+    let words: Vec<str> = ["1"]
+    for i in 0..steps.len() { words.push("${result(steps[i])}") }
+    std.text.join(words, " -> ")
+}
+
+/// Can `goal` be reached in `budget` multiplies with these rules dropped?
+pub fn probe(goal: u64, budget: u64, drop: u64) -> doors.Probe {
+    let run = verify.spec<Chain, State, Move>(Chain { goal, budget, drop })
+        .try_explore(.{ name: "power", max_states: .Some(2000000u64) })
+    match (run.verdict) {
+        .Proved { .. } => .Holds,
+        .Violated { witness, .. } => match (witness) {
+            .Trace { steps, .. } => .Falls { how: "powers held in turn: ${show(steps)}" },
+            _ => .Unsure { why: "no trace" },
+        },
+        .Bounded { states, .. } => .Unsure { why: "stopped after ${states} states" },
+        .Sampled { .. } => .Unsure { why: "sampled only" },
+        .Unknown { detail, .. } => .Unsure { why: detail },
+    }
+}

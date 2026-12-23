@@ -36,6 +36,12 @@ claim -> compact rules -> bounded lanes -> evidence ledger -> grading -> patch -
 
 Add evals only for a new failure mode, method route, or security boundary. Otherwise patch trigger, output contract, verifier boundary, grading term, example, or compact rule. Merge duplicate evals.
 
+## Prune On Model Release
+
+Instructions go stale. When the target model changes, rerun the same frozen slice with the full skill, then remove one section at a time. Keep a section only if removing it hurts quality, cost or safety beyond run-to-run noise. Test the removal on easy cases too. See agentic-research.md for the full routine.
+
+Prefer gotchas from observed failures over general advice the model already follows. Each new gotcha needs one case that failed without it, or a label that says it has not been tested.
+
 ## Backtest Loop
 
 1. Pick the smallest eval slice for the miss.
@@ -60,6 +66,7 @@ Name the strongest remaining failure mode; state whether evidence is determinist
 - Report hard-gate pass rate beside broad expectation pass rate.
 - Track variance by eval id and failure mode.
 - Keep dev/test separation; do not tune on the held-out answer pack.
+- Attack the grader before trusting it: reformatted correct answers, fabricated evidence and heading-only answers.
 - Calibrate automated grading with inspected examples and keep raw prompts, answers, grading, and limits inspectable.
 
 ## Evidence Bar

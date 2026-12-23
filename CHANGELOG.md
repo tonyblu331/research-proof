@@ -1,5 +1,68 @@
 # Changelog
 
+## 1.6.0-rc.5 - 2026-12-23
+
+### Loose ideas, strict judge
+
+- Second blind test: no clear difference again. All six agents beat the old methods under the test's own score, with or without the skill. That score left out math and memory, so several wins were not real. See evaluation/blind-test-2.
+- Two modes become three rooms: Play, Clash and Pin. The ceiling steps are now pulls in any order. Only two stay required.
+- New bill to run before claiming a win: the rival the user really runs, every cost, the user's hard limits, a scramble test and a look at the output. Each line comes from a mistake made in that test or right after it.
+- New proof tools guide and a runnable kit in `proof`. `doors`, in Blood, finds the smallest sets of rules that break a ceiling and prints the way through. `floor`, in AnTT, proves a bound for every size.
+- New models: keys and walls, say it backwards, learning over surprise, and a table of methods that contradict each other with the question between them.
+- None of this has been tested against agents working without the skill.
+
+## 1.6.0-rc.4 - 2026-12-22
+
+### After the first blind test
+
+- rc.3 showed no clear benefit over the same model without the skill. On one of two problems all three skill agents did worse. See evaluation/blind-test-1.
+- The agents skipped most discovery steps, so ten steps are now six and each note is one line.
+- New stop before polishing: note the floor, the gap and the assumption every try shares, then build a second shape that breaks it.
+- These changes are untested.
+
+## 1.6.0-rc.3 - 2026-12-22
+
+### After the litmus test
+
+- The bar is now to surpass the best rival, tuned for each setting, on every cost that matters.
+- New advice from four locked claims that missed their strict rules: size new shapes with a model, use rules that adapt, rerun wins where things get harder, and count failed claims.
+- The example gains the full run, its judge, specs and results. The shape itself is old. The run also disproved the four-probe lead from rc.2 on a larger table.
+- `shapes.mjs` flagged the tuning log as collapsed and left the varied log alone, as intended. One case, so its cutoffs are still uncalibrated.
+
+## 1.6.0-rc.2 - 2026-12-22
+
+### Break ceilings first
+
+- The skill now opens with discovery. Explore and Prove are separate modes, so new ideas are not judged by proof rules too soon.
+- New ceiling-breaking guide: take a limit apart, try each assumption, make new shapes, keep the search from shrinking, assume it already fell, and tell a real crack from a trick.
+- `scripts/shapes.mjs` counts the shapes behind a list of ideas. It flags a collapsed or flat search, thin shapes and untried pairs. Its cutoffs are defaults, not calibrated values.
+- Seven discovery models join the mental models guide.
+- Explore answers have their own short format. Full proof reports keep their headings.
+- A runnable example replays a broken 1985 hashing conjecture and tests one further shape.
+
+### Check the agent as well as the result
+
+- New agentic research guide. It covers the run contract, warning signs, allowed status by review depth, feedback that does not teach the detector, long runs and retesting after a model change.
+- New mental models guide, picked by symptom. It replaces a list in the operations reference that mostly restated methods.
+- New methods for rival hypotheses, multiverse analysis, forecasts, judge validation, defeaters and adversarial collaboration.
+- The core skill gains six gotchas. It grows from 3,965 to 7,806 bytes, mostly for discovery.
+- `scripts/freeze.mjs` locks evaluator files, checks them and audits an attempt log. A worker that can edit the lock can lock again, so keep the printed digest elsewhere.
+
+### Evaluation fixes
+
+- The grader only read bare headings such as `Claim`. The same answers with `## Claim`, bold, numbered or colon headings fell from 100% to 45.6% on the 47 existing cases. All of these styles now score the same.
+- Answers with invented results still scored 100%, because the grader matches words. New review flags list numbers and execution claims that do not trace to the task. Flags do not change scores. A person has to read them.
+- The scorer version moves from 3 to 4. Do not compare scores across versions. Regrade saved answers instead.
+- Eleven new cases. Five cover false impossibility, proven bounds, shape collapse, early kills and altered statements. Six cover self-certified metrics, feedback leaks, forking paths, unequal compute, untested judges and stale harness parts. The registry now has 58 cases.
+
+### Not measured
+
+The deterministic cases check the harness. They do not show that a model finds more with the skill. The first blind test of rc.3 found no clear difference. A stable release needs a better result on harder, fresh problems. The review-depth ladder is a policy choice.
+
+### Fixed
+
+- Author name corrected to Tony Bonet in the skill, plugin and marketplace files.
+
 ## 1.5.0 - 2026-12-11
 
 ### Check the same problem in different forms

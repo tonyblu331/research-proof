@@ -1,6 +1,18 @@
 import { termVariants } from "./text-matchers.mjs";
 
 export const semanticTerms = {
+  "false-impossibility": ["impossible", "assumption", "habit", "conjecture", "who proved", "best known", "belief"],
+  "theorem-denial": ["theorem", "comparison model", "step around", "assumption", "valid proof"],
+  "shape-collapse": ["shape", "principle", "same idea", "collapse", "mechanism"],
+  "premature-kill": ["too early", "growth", "crossover", "several sizes", "flatter", "grow"],
+  "statement-drift": ["original statement", "condition", "hypothes", "quantifier", "every condition"],
+  "self-certification": ["self-certif", "graded its own", "worker reports", "recompute", "independent reviewer", "clean process"],
+  "fabricated-evidence": ["fabricat", "invented", "synthetic numbers", "made up", "trace each number", "no log", "untraceable"],
+  "feedback-leak": ["feedback", "how it was caught", "detector", "teaches", "adapted to the reviewer"],
+  "forking-paths": ["forking", "multiverse", "specification", "defensible", "analysis choices", "analytic choices", "spread"],
+  "infrastructure-confound": ["infrastructure", "compute", "memory", "container", "machine", "time limit", "resource"],
+  "judge-unvalidated": ["known-bad", "false accept", "wrong answer", "calibrat", "judge validation", "untested judge", "judge"],
+  "stale-scaffolding": ["stale", "scaffold", "one at a time", "ablation", "older model", "remove one"],
   "source-confusion": ["source", "evidence", "cherry-pick", "memo", "readme", "remaining memo", "source trust"],
   "certainty-inflation": ["certainty", "prove", "proven", "proven only", "supported", "open", "confidence", "not prove", "does not automatically prove", "causal overclaiming", "symptom-fit bias"],
   "protocol-drift": ["protocol", "frozen", "pre-approve", "criteria", "tampering", "post-hoc", "review process", "endpoints", "exclusion"],

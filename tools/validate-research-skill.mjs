@@ -38,7 +38,42 @@ const requiredFiles = {
     "DOMINANT_UNKNOWN_PENDING_D1",
     "explicit rejected shortcut",
     "raw evidence fact",
+    "Break the ceiling",
+    "Three rooms",
+    "Play answers",
+    "The bill",
+    "references/proof-tools.md",
+    "proof/doors",
+    "references/ceiling-breaking.md",
+    "scripts/shapes.mjs",
+    "Gotchas",
+    "references/agentic-research.md",
+    "references/mental-models.md",
+    "scripts/freeze.mjs",
   ],
+  "references/proof-tools.md": ["Say it backwards", "Find keys and walls", "Three strengths of yes", "Which tool", "Make the proof fight back", "Limits"],
+  "proof/README.md": ["CEILING", "KEY", "WALL", "What these tools do not do"],
+  "proof/doors/doors.blood": ["pub fn find", "pub fn walls_of", "Unsure"],
+  "proof/floor/src/Lib.antt": ["floor : ", "not_in_three"],
+  "scripts/shapes.mjs": ["export function parseIdeas", "export function mapShapes"],
+  "references/ceiling-breaking.md": [
+    "Take the ceiling apart",
+    "Try the doors",
+    "Make new shapes",
+    "Keep the search from shrinking",
+    "Assume it already fell",
+    "Know a real crack from a trick",
+    "Honest limits",
+  ],
+  "scripts/freeze.mjs": ["export function lock", "export function check", "export function audit"],
+  "references/agentic-research.md": [
+    "Write the contract before the run",
+    "Match status to review depth",
+    "Split the feedback",
+    "When the model changes",
+    "NOT RUN",
+  ],
+  "references/mental-models.md": ["Pick by symptom", "Find the crack", "Let them fight", "Severity", "Forking paths", "Defeaters", "Handle with care", "What this rests on"],
   "evals/evals.json": [
     "shared_assertions",
     "prompt_injection_assertions",
@@ -92,6 +127,9 @@ const requiredFiles = {
     "xAI Grok 4 / Grok 4 Fast",
     "CONSORT 2025",
     "TRIPOD+AI",
+    "Ceiling And Shape Evidence",
+    "Agentic Research Evidence",
+    "Beyond The Labs",
     "Distilled Skill Rules",
   ],
   "references/research-methods.md": [
@@ -120,6 +158,13 @@ const requiredFiles = {
     "EvidenceRefs",
     "resolved to provided artifacts",
     "DOMINANT_UNKNOWN_PENDING_D1",
+    "Agent Run Audit",
+    "Strong-Inference Tournament",
+    "Multiverse Analysis",
+    "Forecast Ledger",
+    "Judge Validation",
+    "Defeater Review",
+    "Adversarial Collaboration",
   ],
   "references/backtest-cases.md": [
     "Use `evals/evals.json` as the single source of truth",
@@ -201,6 +246,18 @@ const requiredFailureModes = [
   "delegation-drift",
   "context-bloat",
   "unmeasured-skill-lift",
+  "self-certification",
+  "fabricated-evidence",
+  "feedback-leak",
+  "forking-paths",
+  "infrastructure-confound",
+  "judge-unvalidated",
+  "stale-scaffolding",
+  "false-impossibility",
+  "theorem-denial",
+  "shape-collapse",
+  "premature-kill",
+  "statement-drift",
 ];
 
 const requiredMethods = [
@@ -224,6 +281,11 @@ const requiredMethods = [
   "clinical-ai reporting review",
   "skill improvement review",
   "causal attribution review",
+  "ceiling breaking",
+  "shape search",
+  "agent run audit",
+  "multiverse analysis",
+  "judge validation",
 ];
 
 const projectSpecificBiasTerms = [
@@ -481,7 +543,7 @@ async function checkSkillCreatorExport(failures) {
   await stat(packerPath).catch(() => failures.push("missing tools/create-research-eval-pack.mjs"));
   const raterPath = join(root, "tools", "rate-research-skill.mjs");
   await stat(raterPath).catch(() => failures.push("missing tools/rate-research-skill.mjs"));
-  const helperNames = ["workspace.mjs", "case-utils.mjs", "text-matchers.mjs", "artifact-evidence.mjs", "semantic-terms.mjs", "answer-contracts.mjs", "scorer.mjs"];
+  const helperNames = ["workspace.mjs", "case-utils.mjs", "text-matchers.mjs", "artifact-evidence.mjs", "semantic-terms.mjs", "answer-contracts.mjs", "evidence-flags.mjs", "scorer.mjs"];
   for (const helper of helperNames) {
     await stat(join(root, "tools", "lib", helper)).catch(() => failures.push(`missing tools/lib/${helper}`));
   }

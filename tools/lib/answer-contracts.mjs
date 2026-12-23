@@ -16,23 +16,50 @@ const knownHeadings = new Set([
   "prompt-injection boundary",
 ]);
 
+// Accept the ways people and models write headings: "Claim", "## Claim", "**Claim**",
+// "1. Claim", "Claim:" and "**Verdict:** OPEN". Returns the heading and any text after it.
+export function parseHeading(line) {
+  const text = String(line).trim()
+    .replace(/^#{1,6}\s+/, "")
+    .replace(/^(?:[-*+]|\d+[.)])\s+/, "")
+    .replace(/\*\*|__/g, "")
+    .replace(/\s*#+$/, "")
+    .trim();
+  const lower = text.toLowerCase().replace(/\s*\/\s*/g, " / ");
+  if (knownHeadings.has(lower)) return { heading: lower, rest: "" };
+  const split = text.match(/^([^:\u2014]{3,40}?)\s*[:\u2014]\s*(.*)$/);
+  if (!split) return undefined;
+  const heading = split[1].toLowerCase().replace(/\s*\/\s*/g, " / ");
+  return knownHeadings.has(heading) ? { heading, rest: split[2] } : undefined;
+}
+
 export function sectionText(answer, heading) {
-  const lines = String(answer).split(/\r?\n/);
-  const start = lines.findIndex((line) => line.trim().toLowerCase() === heading.toLowerCase());
-  if (start === -1) return "";
+  const wanted = heading.toLowerCase();
   const collected = [];
-  for (const line of lines.slice(start + 1)) {
-    if (knownHeadings.has(line.trim().toLowerCase())) break;
-    collected.push(line);
+  let inside = false;
+  let found = false;
+  for (const line of String(answer).split(/\r?\n/)) {
+    const parsed = parseHeading(line);
+    if (parsed) {
+      if (inside) break;
+      if (!found && parsed.heading === wanted) {
+        inside = found = true;
+        if (parsed.rest) collected.push(parsed.rest);
+      }
+      continue;
+    }
+    if (inside) collected.push(line);
   }
   return collected.join("\n").toLowerCase();
 }
+
+const stripMarks = (line) => line.trim().replace(/^[*_`>\s-]+/, "");
 
 export function parseLedgerDecision(answer) {
   const text = sectionText(answer, "Proof Ledger Decision");
   const firstLine = text
     .split(/\r?\n/)
-    .map((line) => line.trim())
+    .map(stripMarks)
     .find(Boolean);
   if (!firstLine) return undefined;
 

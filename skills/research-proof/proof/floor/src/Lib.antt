@@ -1,0 +1,33 @@
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌≤◌
+from std.Path use ◌≡◌
+
+-- The most x can be raised to in k steps: 2, multiplied by itself k times.
+cap : ℕ → ℕ
+cap zero = 1
+cap (suc k) = cap k + cap k
+
+-- `Held k e`: x^e can be in hand after k steps, with every rule dropped. Any two held values may
+-- be multiplied or divided, nothing is ever thrown away, and steps may be skipped.
+data Held : ℕ → ℕ → Type 0 where
+  start : {k : ℕ} → Held k 1
+  times : {k a b c : ℕ} → Held k a → Held k b → c ≡ a + b → Held (suc k) c
+  over  : {k a b c : ℕ} → Held k a → Held k b → c + b ≡ a → Held (suc k) c
+  keep  : {k a : ℕ} → Held k a → Held (suc k) a
+
+cap_pos : (k : ℕ) → 1 ≤ cap k
+unfolding cap
+cap_pos zero = omega
+cap_pos (suc k) = omega (cap_pos k)
+
+-- The wall no key opens. It covers every k and every e.
+floor : (k e : ℕ) → Held k e → e ≤ cap k
+unfolding cap
+floor k _ start = cap_pos k
+floor (suc k) c (times {a = a} {b = b} p q h) = omega (floor k a p, floor k b q, h)
+floor (suc k) c (over {a = a} {b = b} p q h) = omega (floor k a p, h)
+floor (suc k) a (keep p) = omega (floor k a p)
+
+-- So x^15 can never take 3 steps, by any method in this model.
+not_in_three : Held 3 15 → ⊥
+unfolding cap
+not_in_three p = omega (floor 3 15 p)

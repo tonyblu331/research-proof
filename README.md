@@ -36,6 +36,35 @@ Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
+## New in 1.6.0 (release candidate)
+
+**Loose ideas, strict judge.** Three rooms: Play, Clash and Pin. Methods that contradict each other are put to work instead of tidied away. A checker is asked to prove "this can't be done", and when it fails, its counterexample is the new design.
+
+Two blind tests so far found no clear benefit over the same model without the skill. This version is the answer to those and is untested. See [test 1](evaluation/blind-test-1/README.md) and [test 2](evaluation/blind-test-2/README.md).
+
+**Built to break ceilings.** Most limits are beliefs, records or habits. Even a real theorem only rules inside its assumptions. 1.6 puts that first.
+
+- [Ceiling breaking](skills/research-proof/references/ceiling-breaking.md) has the doors, shape moves, agent crew and real ceilings that fell.
+- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom. Some of them contradict each other on purpose.
+- [Proof tools](skills/research-proof/references/proof-tools.md) and the runnable [proof kit](skills/research-proof/proof/README.md), in Blood and AnTT, find the smallest sets of rules that break a ceiling and prove the floor under it.
+- [A broken ceiling you can run](examples/broken-ceiling/README.md) replays a 2025 result, then uses the method to surpass its probe counts at real sizes. The failed claims are included.
+- [Agentic research](skills/research-proof/references/agentic-research.md) covers runs where the agent also writes the evidence.
+
+Catch a search that only looks varied:
+
+```sh
+node skills/research-proof/scripts/shapes.mjs ideas.jsonl --window 20
+```
+
+Lock the evaluator before a run and check it after:
+
+```sh
+node skills/research-proof/scripts/freeze.mjs lock --out lock.json eval/ holdout.csv
+node skills/research-proof/scripts/freeze.mjs check lock.json --digest <printed digest>
+node skills/research-proof/scripts/freeze.mjs audit attempts.jsonl --planned 20
+```
+
+
 ## Research Proof 1.5.0
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
@@ -160,6 +189,8 @@ Use research-proof to pressure-test this claim: our agent loop can improve a pro
 
 Good fits:
 
+- limits everyone accepts but nobody has questioned lately
+- searches where every idea looks the same
 - experimental exploration before architecture commitments
 - research roadmaps
 - benchmark reviews
@@ -177,6 +208,7 @@ Good fits:
 - design research and prototype-readiness claims
 - research-program strategy and funding decisions
 - adversarial follow-up tests
+- audits of autonomous research agents and model judges
 
 ## Tiny Before / After Examples
 
@@ -299,6 +331,7 @@ skills/research-proof/
   SKILL.md
   evals/evals.json
   references/
+  scripts/{shapes,freeze}.mjs
 tools/
   lib/
   validate-research-skill.mjs

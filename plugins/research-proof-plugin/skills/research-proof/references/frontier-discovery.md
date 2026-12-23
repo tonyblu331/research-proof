@@ -1,6 +1,6 @@
 # Frontier Discovery
 
-For open questions, ceilings or costly undecided mechanisms. Explain one question plainly: strongest verified result (or unknown), precise gap, and result that would move it. Choose useful moves, not eight stages; preserve the outcome and proof contract.
+For open questions and costly undecided mechanisms. When the limit itself is the target or ideas keep looking alike, start with ceiling-breaking.md. Explain one question plainly: strongest verified result (or unknown), precise gap, and result that would move it. Choose useful moves, not eight stages; preserve the outcome and proof contract.
 
 ## Historian: reconstruct the problem
 
