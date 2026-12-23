@@ -38,7 +38,21 @@ const requiredFiles = {
     "DOMINANT_UNKNOWN_PENDING_D1",
     "explicit rejected shortcut",
     "raw evidence fact",
+    "When an agent does the work",
+    "Gotchas",
+    "references/agentic-research.md",
+    "references/mental-models.md",
+    "scripts/freeze.mjs",
   ],
+  "scripts/freeze.mjs": ["export function lock", "export function check", "export function audit"],
+  "references/agentic-research.md": [
+    "Write the contract before the run",
+    "Match status to review depth",
+    "Split the feedback",
+    "When the model changes",
+    "NOT RUN",
+  ],
+  "references/mental-models.md": ["Pick by symptom", "Severity", "Forking paths", "Defeaters", "Handle with care", "What this rests on"],
   "evals/evals.json": [
     "shared_assertions",
     "prompt_injection_assertions",
@@ -92,6 +106,8 @@ const requiredFiles = {
     "xAI Grok 4 / Grok 4 Fast",
     "CONSORT 2025",
     "TRIPOD+AI",
+    "Agentic Research Evidence",
+    "Beyond The Labs",
     "Distilled Skill Rules",
   ],
   "references/research-methods.md": [
@@ -120,6 +136,13 @@ const requiredFiles = {
     "EvidenceRefs",
     "resolved to provided artifacts",
     "DOMINANT_UNKNOWN_PENDING_D1",
+    "Agent Run Audit",
+    "Strong-Inference Tournament",
+    "Multiverse Analysis",
+    "Forecast Ledger",
+    "Judge Validation",
+    "Defeater Review",
+    "Adversarial Collaboration",
   ],
   "references/backtest-cases.md": [
     "Use `evals/evals.json` as the single source of truth",
@@ -201,6 +224,13 @@ const requiredFailureModes = [
   "delegation-drift",
   "context-bloat",
   "unmeasured-skill-lift",
+  "self-certification",
+  "fabricated-evidence",
+  "feedback-leak",
+  "forking-paths",
+  "infrastructure-confound",
+  "judge-unvalidated",
+  "stale-scaffolding",
 ];
 
 const requiredMethods = [
@@ -224,6 +254,9 @@ const requiredMethods = [
   "clinical-ai reporting review",
   "skill improvement review",
   "causal attribution review",
+  "agent run audit",
+  "multiverse analysis",
+  "judge validation",
 ];
 
 const projectSpecificBiasTerms = [
@@ -481,7 +514,7 @@ async function checkSkillCreatorExport(failures) {
   await stat(packerPath).catch(() => failures.push("missing tools/create-research-eval-pack.mjs"));
   const raterPath = join(root, "tools", "rate-research-skill.mjs");
   await stat(raterPath).catch(() => failures.push("missing tools/rate-research-skill.mjs"));
-  const helperNames = ["workspace.mjs", "case-utils.mjs", "text-matchers.mjs", "artifact-evidence.mjs", "semantic-terms.mjs", "answer-contracts.mjs", "scorer.mjs"];
+  const helperNames = ["workspace.mjs", "case-utils.mjs", "text-matchers.mjs", "artifact-evidence.mjs", "semantic-terms.mjs", "answer-contracts.mjs", "evidence-flags.mjs", "scorer.mjs"];
   for (const helper of helperNames) {
     await stat(join(root, "tools", "lib", helper)).catch(() => failures.push(`missing tools/lib/${helper}`));
   }

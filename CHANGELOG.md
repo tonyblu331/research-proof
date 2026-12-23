@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.6.0-rc.1 - 2026-12-22
+
+### Check the agent as well as the result
+
+- New agentic research guide. It covers the run contract, warning signs, allowed status by review depth, feedback that does not teach the detector, long runs and retesting after a model change.
+- New mental models guide, picked by symptom. It replaces a list in the operations reference that mostly restated methods.
+- New methods for rival hypotheses, multiverse analysis, forecasts, judge validation, defeaters and adversarial collaboration.
+- The core skill gains a short agent section and six gotchas. It grows from 3,965 to 5,641 bytes.
+- `scripts/freeze.mjs` locks evaluator files, checks them and audits an attempt log. A worker that can edit the lock can lock again, so keep the printed digest elsewhere.
+
+### Evaluation fixes
+
+- The grader only read bare headings such as `Claim`. The same answers with `## Claim`, bold, numbered or colon headings fell from 100% to 45.6% on the 47 existing cases. All of these styles now score the same.
+- Answers with invented results still scored 100%, because the grader matches words. New review flags list numbers and execution claims that do not trace to the task. Flags do not change scores. A person has to read them.
+- The scorer version moves from 3 to 4. Do not compare scores across versions. Regrade saved answers instead.
+- Six new cases cover self-certified metrics, feedback leaks, forking paths, unequal compute, untested judges and stale harness parts. The registry now has 53 cases.
+
+### Not measured
+
+The deterministic cases check the harness. They do not show that a model behaves better with 1.6 than with 1.5. That needs a blind paired run on fresh tasks before a stable release. The review-depth ladder is a policy choice.
+
+### Fixed
+
+- Author name corrected to Tony Bonet in the skill, plugin and marketplace files.
+
 ## 1.5.0 - 2026-12-11
 
 ### Check the same problem in different forms

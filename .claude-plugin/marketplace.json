@@ -1,7 +1,7 @@
 {
   "name": "research-proof",
   "owner": {
-    "name": "Tony Blanco"
+    "name": "Tony Bonet"
   },
   "metadata": {
     "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence."
@@ -12,7 +12,7 @@
       "source": "./plugins/research-proof-plugin",
       "description": "Find where a research claim breaks, compare alternatives under equal budgets and verify improvements on fresh evidence.",
       "author": {
-        "name": "Tony Blanco"
+        "name": "Tony Bonet"
       },
       "homepage": "https://github.com/tonyblu331/research-proof",
       "repository": "https://github.com/tonyblu331/research-proof",

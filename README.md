@@ -36,6 +36,25 @@ Don't benchmark your way into the wrong architecture.
 
 ![Research Proof image generation concept](assets/research-proof-imagegen.png)
 
+## New in 1.6.0 (release candidate)
+
+**When an agent does the research, it also writes the evidence.** 1.6 adds a way to check both.
+
+- [Agentic research](skills/research-proof/references/agentic-research.md) covers the contract, warning signs, review depth, feedback rules, long runs and what to retest when the model changes.
+- [Mental models](skills/research-proof/references/mental-models.md) are picked by symptom. Each one has to change the next test.
+- [New methods](skills/research-proof/references/research-methods.md) include multiverse analysis, judge validation, strong-inference tournaments, forecast ledgers, defeater review and adversarial collaboration.
+- A small script locks your evaluator and audits the attempt log.
+
+```sh
+node skills/research-proof/scripts/freeze.mjs lock --out lock.json eval/ holdout.csv
+node skills/research-proof/scripts/freeze.mjs check lock.json --digest <printed digest>
+node skills/research-proof/scripts/freeze.mjs audit attempts.jsonl --planned 20
+```
+
+Keep the digest where the agent cannot write. Each attempt is one JSON line such as `{"id":1,"status":"pass","score":0.9,"reported":true,"log":"runs/1.txt"}`.
+
+The effect of these instructions on live model behavior has not been measured yet. See the [changelog](CHANGELOG.md).
+
 ## Research Proof 1.5.0
 
 [Frontier Discovery](skills/research-proof/references/frontier-discovery.md) locates the strongest known result and the next result that would move it. Investigate that gap; widen only for decision-changing evidence. The manifesto is a toolkit, not eight mandatory steps.
@@ -177,6 +196,7 @@ Good fits:
 - design research and prototype-readiness claims
 - research-program strategy and funding decisions
 - adversarial follow-up tests
+- audits of autonomous research agents and model judges
 
 ## Tiny Before / After Examples
 
@@ -299,6 +319,7 @@ skills/research-proof/
   SKILL.md
   evals/evals.json
   references/
+  scripts/freeze.mjs
 tools/
   lib/
   validate-research-skill.mjs

@@ -4,7 +4,7 @@ Load when the compact route is not enough to choose a verifier, design a loop, o
 
 ## Fixed-Harness Research Loop
 
-Use for one mutable artifact, one frozen evaluator, and a cheap repeatable run. Require frozen data/evaluator, one primary metric plus guardrails, hidden-cost accounting, reset path, and transfer test. Reject evaluator edits, budget expansion, held-out leakage, dependency changes, or proxy wins that no longer match the claim.
+Use for one mutable artifact, one frozen evaluator, and a cheap repeatable run. Require frozen data/evaluator, matched compute and time limits, one primary metric plus guardrails, hidden-cost accounting, reset path, and transfer test. Reject evaluator edits, budget expansion, held-out leakage, dependency changes, or proxy wins that no longer match the claim.
 
 ## Proof Ladder
 
@@ -34,15 +34,56 @@ seed candidates -> generate variants -> run evaluator -> store frontier -> sampl
 
 Prefer interpretable wins. Reject clever artifacts that exploit the evaluator instead of solving the claim.
 
-## Observable Agent Loop
+## Agent Run Audit
 
-Use for multi-step tool work where each observation changes the next action.
+Use when an agent produced or graded the result. Load agentic-research.md for the contract, the warning signs and the review ladder. For the basic act and observe loop see research-operations.md.
+
+## Strong-Inference Tournament
+
+Use when there are more hypotheses than budget.
 
 ```text
-goal -> state -> action -> observation -> verification -> state update -> stop/continue
+generate rivals -> merge duplicates -> name where they disagree -> rank by decisions changed per cost -> run -> eliminate -> repeat
 ```
 
-Require stopping condition, compact state, tool contracts, grounded observations, verification after each action, and budget limits. Reject repeated failed actions, hidden tool failures, or action without new evidence.
+Require at least two live mechanisms, one conventional rival and one "nothing is happening" rival. Freeze the ranking rule before seeing results. Judges may set test order. They may not award a verdict. Keep eliminated ideas with the observation that killed them. Stop when one survives a test it could have failed, or when no affordable test separates the rest. Reject wins by debate, popularity or novelty.
+
+## Multiverse Analysis
+
+Use when one dataset or benchmark allows several defensible analyses.
+
+```text
+fix question and estimand -> list defensible choices -> cut invalid paths before results -> run the rest -> show the whole spread
+```
+
+Require the choice list, why each option is defensible, the number planned, run, excluded and failed, and the share of paths on each side of the decision threshold. Test which choice moves the answer most. For AI analysts vary the model and prompt framing, disclose both, and audit each run for validity. Reject majority vote as truth, dropping paths after seeing their result, or calling many paths on one dataset a replication. If the decision flips across defensible paths, the verdict is `OPEN`.
+
+## Forecast Ledger
+
+Use before a costly run or when a team often says "as expected". Record date, claim, expected value with a range, chance of passing the gate, and the result that would surprise you. Lock it before the run. Afterward record the outcome and the miss. Over many forecasts compare stated chances with actual pass rates. Reject edited forecasts and calibration claims from a handful of cases.
+
+## Judge Validation
+
+Use before trusting a rubric, script, human panel or model judge.
+
+Build a small labelled set: valid results in different formats, plain failures, plausible shortcuts, fabricated evidence, and empty or malformed output. Keep it away from candidates. Report false accepts and false rejects separately, since a mean hides which one hurts. Then:
+
+- Reformat a correct answer. The score should hold.
+- Swap true evidence for invented evidence. The score should fall.
+- Swap answer order and hide author identity. The choice should hold.
+- Check cases by hand, including confident ones.
+
+Re-run after any change to judge model, prompt or rubric. Reject a judge that has only seen good answers, or agreement between judges as proof that either is right.
+
+## Defeater Review
+
+Use before a high-cost decision, or when a case looks too clean.
+
+For each claim list what would rebut it, what would break the step from evidence to claim, and what would make the evidence itself unsound. For each doubt record the test, the result and the status: `CLOSED` by evidence, `RESIDUAL` and accepted by a named person, or `OPEN`. Any open doubt that could flip the decision keeps the claim `OPEN`. Reject doubts closed by confidence, seniority or a longer argument.
+
+## Adversarial Collaboration
+
+Use when two camps read the same evidence differently. Both sides agree in writing on the test, the measure, the analysis and what each result would mean, before any data. A neutral party runs it. Publish the disagreement that remains. Agents can play the camps while planning, but one model arguing with itself is not two camps.
 
 ## Evidence Synthesis
 

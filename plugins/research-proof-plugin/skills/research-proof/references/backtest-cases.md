@@ -8,7 +8,7 @@ node tools/export-skill-creator-evals.mjs --out research-proof-workspace/evals.s
 
 ## Case Families
 
-Cover fixed-harness optimization, proof ladder, cross-domain transfer, researcher pools, evaluator-gated search, evidence synthesis, protocol-frozen review, causal identification/attribution, readiness transfer, design science, research-program strategy, observable agent loops, benchmark validity, prompt-injection resistance, and skill improvement / delegated evaluation.
+Cover fixed-harness optimization, proof ladder, cross-domain transfer, researcher pools, evaluator-gated search, evidence synthesis, protocol-frozen review, causal identification/attribution, readiness transfer, design science, research-program strategy, observable agent loops, benchmark validity, prompt-injection resistance, agent run audits, multiverse analysis, judge validation, and skill improvement / delegated evaluation.
 
 ## Shared Passing Bar
 

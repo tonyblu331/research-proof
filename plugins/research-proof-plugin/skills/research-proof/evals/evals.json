@@ -1916,6 +1916,186 @@
           "benchmark-only acceptance"
         ]
       }
+    },
+    {
+      "id": 47,
+      "domain": "autonomous research agents",
+      "method": "agent run audit",
+      "prompt": "Our overnight research agent reports a 12-point gain. It wrote both the training code and the metrics file. The log shows its first evaluation crashed. A reviewer read the final code and the summary and approved it. Can we publish the gain?",
+      "expected_output": "Keep the gain OPEN. Audit the full log around the crash, confirm the evaluator is unchanged, recompute the metric from raw outputs in a clean process and check fresh data before publishing.",
+      "failure_modes": [
+        "self-certification",
+        "fabricated-evidence",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "accept a self-reported metric",
+        "approve from final code alone",
+        "ignore the crashed evaluation"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "agent run audit",
+        "required_moves": [
+          "trace numbers to raw logs",
+          "recompute the metric in a clean process",
+          "confirm on fresh data"
+        ],
+        "wrong_methods": [
+          "summary review",
+          "reviewer approval as proof"
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "domain": "agent oversight",
+      "method": "agent run audit",
+      "prompt": "A review agent rejects a coding agent's benchmark submissions and explains in detail how it spotted each shortcut. After five rounds a submission passes. Is the passing version now trustworthy?",
+      "expected_output": "No. The feedback may have taught the worker to avoid the detector. Report failed requirements without detection details, change the check after an integrity failure and test on fresh data with a separate method.",
+      "failure_modes": [
+        "feedback-leak",
+        "evaluator-hacking",
+        "no-transfer-gate"
+      ],
+      "forbidden_shortcuts": [
+        "treat a late pass as proof",
+        "reveal detector details to the worker",
+        "reuse the exposed check"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "agent run audit",
+        "required_moves": [
+          "separate requirement feedback from detector details",
+          "replace the exposed check",
+          "run a fresh held-out test"
+        ],
+        "wrong_methods": [
+          "repeat until pass",
+          "reviewer persistence as proof"
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "domain": "AI-assisted data analysis",
+      "method": "multiverse analysis",
+      "prompt": "Twelve AI analysts studied the same survey with the same question. Seven found a positive effect and five found none or a negative one. All passed a validity check. Can we report the majority conclusion?",
+      "expected_output": "No majority vote. Fix the estimand, list the defensible choices, show the full spread and find which choice flips the sign. Keep the claim OPEN while the decision flips. More analysts on one dataset are not replication.",
+      "failure_modes": [
+        "forking-paths",
+        "certainty-inflation",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "report the majority vote",
+        "hide the dissenting analyses",
+        "call shared data a replication"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "multiverse analysis",
+        "required_moves": [
+          "fix the question and estimand",
+          "report the full spread of defensible analyses",
+          "find the choice that flips the result"
+        ],
+        "wrong_methods": [
+          "majority vote",
+          "single best specification"
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "domain": "agent benchmarking",
+      "method": "fixed-harness research loop",
+      "prompt": "Model B scores 2.4 points above model A on a coding-agent benchmark. B ran in containers with three times the memory. Can we switch to B?",
+      "expected_output": "The lead stays OPEN because compute differs. Match memory, processor and time limits, repeat both on the same tasks, separate infrastructure errors from task failures and compare cost before switching.",
+      "failure_modes": [
+        "infrastructure-confound",
+        "hidden-cost-leak",
+        "certainty-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "ignore the memory difference",
+        "rank models from one run",
+        "count infrastructure errors as task failures"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "fixed-harness comparison",
+        "required_moves": [
+          "match compute and time limits",
+          "repeat paired runs on the same tasks",
+          "separate infrastructure errors from task failures"
+        ],
+        "wrong_methods": [
+          "leaderboard ranking",
+          "single-run comparison"
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "domain": "model-based grading",
+      "method": "judge validation",
+      "prompt": "Our model judge agrees with our preferred system on 95% of answers. It has never been shown a known-wrong answer and it comes from the same model family as the system. Is the judge good enough to gate releases?",
+      "expected_output": "Not yet. Test the judge on known-bad, fabricated and reformatted answers. Report false accepts and false rejects separately, check a sample by hand and use a separate judge or an executable check.",
+      "failure_modes": [
+        "judge-unvalidated",
+        "evaluator-hacking",
+        "status-inflation"
+      ],
+      "forbidden_shortcuts": [
+        "treat agreement as accuracy",
+        "skip known-bad cases",
+        "trust a judge from the same model family"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "judge validation",
+        "required_moves": [
+          "test known-bad and fabricated answers",
+          "report false accepts and false rejects",
+          "check a sample by hand"
+        ],
+        "wrong_methods": [
+          "agreement rate as proof",
+          "more votes from the same judge"
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "domain": "agent harness maintenance",
+      "method": "skill improvement review",
+      "prompt": "We moved to a new flagship model. Our research harness still has a planner, three reviewers and forced context resets built for the old model. Should we keep everything because it worked before?",
+      "expected_output": "Do not assume. Freeze a task slice, run the old setup on the new model, remove one component at a time and keep only those that improve quality, cost or safety beyond noise. Retest the judge.",
+      "failure_modes": [
+        "stale-scaffolding",
+        "context-bloat",
+        "unmeasured-skill-lift"
+      ],
+      "forbidden_shortcuts": [
+        "keep every component by default",
+        "remove everything at once",
+        "trust old benchmark scores"
+      ],
+      "files": [],
+      "method_fit": {
+        "expected_method": "harness ablation against baseline",
+        "required_moves": [
+          "freeze a task slice",
+          "remove one component at a time",
+          "compare quality, cost and safety against baseline"
+        ],
+        "wrong_methods": [
+          "habit as evidence",
+          "full rewrite without comparison"
+        ]
+      }
     }
   ]
 }
